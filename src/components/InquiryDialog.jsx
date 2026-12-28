@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { site } from '../data/site';
 import { INQUIRY_OPEN } from '../utils/inquiry';
+import { showToast } from '../utils/toast';
 import { lockScroll, unlockScroll } from '../utils/scroll-lock';
 import { checkCompany, checkContact, hyphenatePhone, isEmail } from '../utils/inquiry-check';
 
@@ -11,17 +12,17 @@ import { checkCompany, checkContact, hyphenatePhone, isEmail } from '../utils/in
 const ENDPOINT = 'https://api.web3forms.com/submit';
 const TIMEOUT = 10000; // 응답이 이 시간(ms)을 넘기면 실패로 봅니다.
 const EMPTY = { company: '', contact: '' };
+const DONE_MESSAGE = '문의가 전달되었습니다. 확인 후 남겨 주신 연락처로 답장드리겠습니다.';
 
 export default function InquiryDialog() {
 	const dialogRef = useRef(null);
 	// 팝업을 연 버튼(닫으면 이 버튼으로 초점을 돌려놓음)
 	const triggerRef = useRef(null);
-	const doneRef = useRef(null);
 	const companyRef = useRef(null);
 	const contactRef = useRef(null);
 	// 바깥(배경)에서 누르기 시작했는지. 입력란에서 끌다가 바깥에서 뗀 경우는 닫지 않습니다.
 	const downOnBackdrop = useRef(false);
-	// idle: 입력 중, sending: 전송 중, done: 전달 완료, error: 실패
+	// idle: 입력 중, sending: 전송 중, error: 실패(전달 완료는 팝업을 닫고 토스트로 알림)
 	const [status, setStatus] = useState('idle');
 	// 회사명·연락처 입력값과 칸별 오류 문구(빈 문자열이면 오류 없음)
 	const [values, setValues] = useState(EMPTY);
@@ -30,11 +31,6 @@ export default function InquiryDialog() {
 	const [formKey, setFormKey] = useState(0);
 	const id = useId();
 	const { pathname } = useLocation();
-
-	// 전달 완료 화면으로 바뀌면 폼(초점이 있던 문의하기 버튼)이 사라지므로, 초점을 닫기 버튼으로 옮깁니다.
-	useEffect(() => {
-		if (status === 'done') doneRef.current?.focus();
-	}, [status]);
 
 	// 어느 버튼에서든 openInquiry(버튼)를 부르면 이 팝업이 열립니다.
 	useEffect(() => {
@@ -96,22 +92,19 @@ export default function InquiryDialog() {
 		if (errors[name]) setErrors((er) => ({ ...er, [name]: '' }));
 	}
 
-	// 칸을 벗어날 때 검사합니다. 연락처가 맞는 전화번호면 하이픈 형태로 정리합니다.
-	function onBlur(e) {
-		const { name, value } = e.target;
-		if (name === 'company') {
-			setErrors((er) => ({ ...er, company: checkCompany(value) }));
-			return;
-		}
-		const result = checkContact(value);
-		setErrors((er) => ({ ...er, contact: result.error }));
-		if (!result.error) setValues((v) => ({ ...v, contact: result.value }));
+	// 전달 완료: 입력값·오류를 비우고 팝업을 닫은 뒤(초점은 연 버튼으로) 화면 아래 토스트로 알립니다.
+	function finish() {
+		setValues(EMPTY);
+		setErrors(EMPTY);
+		setStatus('idle');
+		close();
+		showToast(DONE_MESSAGE);
 	}
 
 	async function onSubmit(e) {
 		e.preventDefault();
 		const data = new FormData(e.currentTarget);
-		// 두 칸을 모두 검사하고, 틀린 칸이 있으면 보내지 않고 첫 번째 틀린 칸으로 초점을 옮깁니다.
+		// 검사는 문의하기를 누를 때만 합니다. 두 칸을 모두 검사하고, 틀린 칸이 있으면 보내지 않고 첫 번째 틀린 칸으로 초점을 옮깁니다.
 		const companyError = checkCompany(values.company);
 		const contactResult = checkContact(values.contact);
 		setErrors({ company: companyError, contact: contactResult.error });
@@ -124,7 +117,7 @@ export default function InquiryDialog() {
 		setValues((v) => ({ ...v, contact }));
 		// 스팸 방지용 숨은 체크박스가 체크되어 있으면 보내지 않습니다(사람은 볼 수 없는 칸).
 		if (data.get('botcheck')) {
-			setStatus('done');
+			finish();
 			return;
 		}
 		setStatus('sending');
@@ -148,8 +141,8 @@ export default function InquiryDialog() {
 				signal: controller.signal,
 			});
 			const json = await res.json();
-			if (!res.ok || !json.success) throw new Error('send failed');
-			setStatus('done');
+			if (!res.ok || json.success !== true) throw new Error('send failed');
+			finish();
 		} catch {
 			setStatus('error');
 		} finally {
@@ -183,111 +176,98 @@ export default function InquiryDialog() {
 						</svg>
 					</button>
 				</div>
-				{status === 'done' ? (
-					<div className="inq-done">
-						<p role="status">문의가 전달되었습니다. 확인 후 남겨 주신 연락처로 답장드리겠습니다.</p>
-						<button ref={doneRef} type="button" className="inq-submit" onClick={close}>
-							닫기
+				<p className="inq-desc">회사명과 연락처를 남겨주시면 확인 후 바로 연락드리겠습니다.</p>
+				{/* 실패 안내: 화면 읽기가 바로 읽도록 role="alert"(aria-live 포함) */}
+				<div className="inq-msg" aria-live="assertive">
+					{status === 'error' && (
+						<p role="alert">
+							전송하지 못했습니다. 잠시 후 다시 시도하시거나{' '}
+							<a href={`mailto:${site.email}`}>{site.email}</a> 으로 연락 주세요.
+						</p>
+					)}
+				</div>
+				{/* noValidate: 브라우저 기본 말풍선 대신 칸 아래 문구로 안내(required는 화면 읽기용으로 둠) */}
+				<form key={formKey} className="inq-form" onSubmit={onSubmit} noValidate>
+					{/* 칸 아래 오류 문구(.inq-err)는 오류가 없어도 비운 채로 두어 자리를 지킵니다(나타나도 아래 칸·버튼이 밀리지 않음). */}
+					<div className="inq-field">
+						<label htmlFor={`${id}-company`}>
+							회사명
+							<span className="inq-req" aria-hidden="true">
+								*
+							</span>
+						</label>
+						<div className="inq-input">
+							<input
+								ref={companyRef}
+								id={`${id}-company`}
+								name="company"
+								type="text"
+								maxLength={80}
+								autoComplete="organization"
+								placeholder="회사명을 입력해 주세요"
+								required
+								value={values.company}
+								onChange={onChange}
+								aria-invalid={errors.company ? true : undefined}
+								aria-describedby={errors.company ? `${id}-company-err` : undefined}
+							/>
+						</div>
+						<p className="inq-err" id={`${id}-company-err`} role="alert">
+							{errors.company}
+						</p>
+					</div>
+					<div className="inq-field">
+						<label htmlFor={`${id}-contact`}>
+							연락처
+							<span className="inq-req" aria-hidden="true">
+								*
+							</span>
+						</label>
+						<div className="inq-input">
+							<input
+								ref={contactRef}
+								id={`${id}-contact`}
+								name="contact"
+								type="text"
+								maxLength={120}
+								placeholder="이메일 또는 전화번호"
+								required
+								value={values.contact}
+								onChange={onChange}
+								aria-invalid={errors.contact ? true : undefined}
+								aria-describedby={errors.contact ? `${id}-contact-err` : undefined}
+							/>
+						</div>
+						<p className="inq-err" id={`${id}-contact-err`} role="alert">
+							{errors.contact}
+						</p>
+					</div>
+					<div className="inq-field">
+						<label htmlFor={`${id}-message`}>메시지</label>
+						<div className="inq-input is-area">
+							<textarea
+								id={`${id}-message`}
+								name="message"
+								rows={5}
+								maxLength={1500}
+								placeholder="포지션, 근무 형태 등 자유롭게 적어주세요."
+							/>
+						</div>
+						<p className="inq-note">
+							입력하신 내용은 문의 회신 목적으로만 사용되며 별도로 저장되지 않습니다.
+						</p>
+					</div>
+					{/* 스팸 방지: 화면 밖으로 뺀 체크박스(키보드·화면 읽기에서도 제외) */}
+					<div className="inq-hp" aria-hidden="true">
+						<input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
+					</div>
+					{/* 버튼 영역. 600px 이하에서 내용이 짧으면 화면 맨 아래, 길면 안내 문구 아래 */}
+					<div className="inq-actions">
+						<button type="submit" className="inq-submit" disabled={status === 'sending'}>
+							{status === 'sending' ? '전송 중…' : '문의하기'}
 						</button>
 					</div>
-				) : (
-					<>
-						<p className="inq-desc">회사명과 연락처를 남겨주시면 확인 후 바로 연락드리겠습니다.</p>
-						{/* 실패 안내: 화면 읽기가 바로 읽도록 role="alert"(aria-live 포함) */}
-						<div className="inq-msg" aria-live="assertive">
-							{status === 'error' && (
-								<p role="alert">
-									전송하지 못했습니다. 잠시 후 다시 시도하시거나{' '}
-									<a href={`mailto:${site.email}`}>{site.email}</a> 으로 연락 주세요.
-								</p>
-							)}
-						</div>
-						{/* noValidate: 브라우저 기본 말풍선 대신 칸 아래 문구로 안내(required는 화면 읽기용으로 둠) */}
-						<form key={formKey} className="inq-form" onSubmit={onSubmit} noValidate>
-							{/* 칸 아래 오류 문구(.inq-err)는 오류가 없어도 비운 채로 두어 자리를 지킵니다(나타나도 아래 칸·버튼이 밀리지 않음). */}
-							<div className="inq-field">
-								<label htmlFor={`${id}-company`}>
-									회사명
-									<span className="inq-req" aria-hidden="true">
-										*
-									</span>
-								</label>
-								<div className="inq-input">
-									<input
-										ref={companyRef}
-										id={`${id}-company`}
-										name="company"
-										type="text"
-										maxLength={80}
-										autoComplete="organization"
-										placeholder="회사명을 입력해 주세요"
-										required
-										value={values.company}
-										onChange={onChange}
-										onBlur={onBlur}
-										aria-invalid={errors.company ? true : undefined}
-										aria-describedby={errors.company ? `${id}-company-err` : undefined}
-									/>
-								</div>
-								<p className="inq-err" id={`${id}-company-err`} role="alert">
-									{errors.company}
-								</p>
-							</div>
-							<div className="inq-field">
-								<label htmlFor={`${id}-contact`}>
-									연락처
-									<span className="inq-req" aria-hidden="true">
-										*
-									</span>
-								</label>
-								<div className="inq-input">
-									<input
-										ref={contactRef}
-										id={`${id}-contact`}
-										name="contact"
-										type="text"
-										maxLength={120}
-										placeholder="이메일 또는 전화번호"
-										required
-										value={values.contact}
-										onChange={onChange}
-										onBlur={onBlur}
-										aria-invalid={errors.contact ? true : undefined}
-										aria-describedby={errors.contact ? `${id}-contact-err` : undefined}
-									/>
-								</div>
-								<p className="inq-err" id={`${id}-contact-err`} role="alert">
-									{errors.contact}
-								</p>
-							</div>
-							<div className="inq-field">
-								<label htmlFor={`${id}-message`}>메시지</label>
-								<div className="inq-input is-area">
-									<textarea
-										id={`${id}-message`}
-										name="message"
-										rows={5}
-										maxLength={1500}
-										placeholder="포지션, 근무 형태 등 자유롭게 적어주세요."
-									/>
-								</div>
-								<p className="inq-note">
-									입력하신 내용은 문의 회신 목적으로만 사용되며 별도로 저장되지 않습니다.
-								</p>
-							</div>
-							{/* 스팸 방지: 화면 밖으로 뺀 체크박스(키보드·화면 읽기에서도 제외) */}
-							<div className="inq-hp" aria-hidden="true">
-								<input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
-							</div>
-							{/* 버튼 영역. 600px 이하에서 내용이 짧으면 화면 맨 아래, 길면 안내 문구 아래 */}
-							<div className="inq-actions">
-								<button type="submit" className="inq-submit" disabled={status === 'sending'}>
-									{status === 'sending' ? '전송 중…' : '문의하기'}
-								</button>
-							</div>
-						</form>
-					</>
-				)}
+				</form>
 			</div>
 		</dialog>
 	);

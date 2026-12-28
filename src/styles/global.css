@@ -681,6 +681,7 @@ main[tabindex]:focus-visible {
 	}
 }
 /* 채용 문의 팝업(InquiryDialog, App에 하나): <dialog>는 최상위 층(top layer)이라 헤더·맨 위로 버튼보다 항상 위 */
+/* 폼은 전환 없이 즉시 변경(의도) */
 /* <dialog> 자체는 틀, 흰 카드(.inq-card)가 꽉 채움 */
 /* 창 높이를 넘으면 팝업 안에서 세로 스크롤(dvh 미지원 브라우저는 앞의 vh 사용). 끝에 닿아도 뒤 페이지는 스크롤되지 않게 contain */
 /* 둥근 모서리는 dialog의 border-radius가 스크롤 영역까지 잘라 줌. scrollbar-gutter: stable은 스크롤이 없을 때도 오른쪽만 비어 모서리와 어색해서 쓰지 않음 */
@@ -739,9 +740,6 @@ main[tabindex]:focus-visible {
 	background: transparent;
 	color: var(--c-text-3);
 	cursor: pointer;
-	transition:
-		color 0.2s,
-		scale 0.12s ease-out;
 }
 .inq-x:hover {
 	color: var(--c-text);
@@ -827,7 +825,6 @@ main[tabindex]:focus-visible {
 	-webkit-appearance: none;
 	appearance: none;
 	box-shadow: none;
-	transition: border-color 0.2s;
 }
 .inq-field ::placeholder {
 	font-size: var(--inq-ph);
@@ -869,7 +866,7 @@ main[tabindex]:focus-visible {
 	font-size: 1.3rem;
 	color: var(--c-text-4);
 }
-/* 문의하기·닫기 버튼: 폼 너비 전체 */
+/* 문의하기 버튼: 폼 너비 전체 */
 .inq-submit {
 	width: 100%;
 	height: 5.2rem;
@@ -882,9 +879,6 @@ main[tabindex]:focus-visible {
 	font-size: 1.6rem;
 	font-weight: 600;
 	cursor: pointer;
-	transition:
-		background-color 0.2s,
-		scale 0.12s ease-out;
 }
 .inq-submit:hover {
 	background: var(--c-primary-hover);
@@ -896,17 +890,6 @@ main[tabindex]:focus-visible {
 	background: var(--c-disabled);
 	cursor: default;
 	scale: 1;
-}
-/* 전달 완료 */
-.inq-done {
-	display: grid;
-	gap: 2.4rem;
-	margin-top: 1.6rem;
-}
-.inq-done p {
-	font-size: 1.6rem;
-	line-height: 1.6;
-	color: var(--c-text-2);
 }
 /* 900px 이하: 제목만 한 단계 줄임(프로젝트 카드 제목 24→22px과 같은 비율) */
 @media (max-width: 900px) {
@@ -935,12 +918,9 @@ main[tabindex]:focus-visible {
 		margin: calc((44px - 2.2rem) / -2);
 		margin-left: 0;
 	}
-	/* 글자: 제목·완료 문구 한 단계 줄임(본문 16→15px 단계와 같음) */
+	/* 글자: 제목 한 단계 줄임(본문 16→15px 단계와 같음) */
 	.inq-title {
 		font-size: 2.1rem;
-	}
-	.inq-done p {
-		font-size: 1.5rem;
 	}
 }
 /* 600px 이하: 팝업을 화면 가득(뒤 배경 dim은 가려짐), 한 줄 헤더는 스크롤 중에도 위에 고정 */
@@ -1028,21 +1008,14 @@ main[tabindex]:focus-visible {
 	.inq-err {
 		min-height: calc(1.2rem * 1.4);
 	}
-	.inq-done p {
-		font-size: 1.4rem;
-	}
 	.inq-submit {
 		font-size: 1.5rem;
 	}
 }
 /* 420px 이하: 버튼 글자 한 단계 더(사이트 버튼 15→14px 단계와 같음) */
-/* 연락처 오류 문구가 400px 안팎부터 두 줄이 되므로(실측: 420 이상 1줄, 391·361·340·320·280은 2줄) 오류 자리를 두 줄 높이로 */
 @media (max-width: 420px) {
 	.inq-submit {
 		font-size: 1.4rem;
-	}
-	.inq-err {
-		min-height: calc(1.2rem * 1.4 * 2);
 	}
 }
 /* 루트 글자 9·8.5·8px 구간: 입력 글자·placeholder를 14·13px 그대로(루트 10px 기준 rem에 10/루트 곱함) */
@@ -1504,5 +1477,80 @@ a.flink:hover > span {
 	.top-btn {
 		right: 1.6rem;
 		bottom: 1.6rem;
+	}
+}
+
+/* 토스트(Toast.jsx, App에 하나): 화면 아래 가운데에 잠깐 떠오르는 안내 */
+/* 맨 위로 버튼(80)·모바일 메뉴(89)·헤더(90)·본문 바로가기(100)보다 위. 팝업(<dialog>, 최상위 층)은 성공하면 먼저 닫힌 뒤 토스트가 뜸 */
+.toast {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 4rem;
+	z-index: 110;
+	display: flex;
+	justify-content: center;
+	padding: 0 3rem;
+	pointer-events: none;
+}
+/* 대기 상태: 2.4rem 아래에서 투명. 전환은 is-show·is-hide에서만(대기로 돌아갈 때는 이미 투명이라 바로 제자리) */
+.toast-msg {
+	max-width: 48rem;
+	padding: 1.4rem 2.4rem;
+	box-sizing: border-box;
+	border-radius: 1rem;
+	background: var(--c-text);
+	color: var(--c-white);
+	box-shadow: 0 0.8rem 2.4rem -1.2rem rgba(17, 20, 24, 0.4);
+	font-size: 1.5rem;
+	line-height: 1.5;
+	text-align: center;
+	word-break: keep-all;
+	opacity: 0;
+	translate: 0 2.4rem;
+}
+/* 등장: 아래에서 위로(홈 등장 모션과 같은 곡선) */
+.toast.is-show .toast-msg {
+	opacity: 1;
+	translate: 0 0;
+	transition:
+		opacity 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+		translate 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* 퇴장: 위치는 그대로, 흐려지기만 */
+.toast.is-hide .toast-msg {
+	translate: 0 0;
+	transition: opacity 0.2s;
+}
+/* 동작 줄이기: 이동 없이 투명도만(전환 시간은 위 공통 0.01ms 규칙) */
+@media (prefers-reduced-motion: reduce) {
+	.toast-msg {
+		translate: none;
+	}
+}
+/* 767px 이하: 오른쪽 아래 맨 위로 버튼(아래 1.6rem + 높이 5.2rem) 위로 띄움 */
+@media (max-width: 767px) {
+	.toast {
+		bottom: calc(8rem + env(safe-area-inset-bottom));
+	}
+}
+/* 600px 이하: 좌우 여백(.wrap과 같음)만 두고 거의 꽉 차게 */
+@media (max-width: 600px) {
+	.toast {
+		padding: 0 2.4rem;
+	}
+	.toast-msg {
+		flex: 1;
+		max-width: none;
+	}
+}
+/* 479px 이하: 여백·글자 한 단계 줄임 */
+@media (max-width: 479px) {
+	.toast {
+		padding: 0 2rem;
+	}
+	.toast-msg {
+		padding: 1.2rem 1.6rem;
+		font-size: 1.4rem;
 	}
 }

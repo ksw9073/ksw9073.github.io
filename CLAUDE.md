@@ -26,7 +26,7 @@ Rules for Claude Code in this repo. The code is the source of truth; keep this f
 
 ## Data and components
 - Edit content only in `src/data/` (`projects.js`, `career.js`, `nav.js`, `site.js`). Pages read it via `getProjects({ company, featured })`, `getProjectBySlug`, `getAdjacent`, `getCompanies`, `getCareerProjects`. Page-only copy stays in the page.
-- Shared: `Layout` (`page` class, `title`/`description` → `Seo`, optional `ref`), `PageHero`, `ProjectCard` (`home`/`list`), `Chip`/`ProjectChips`, `TechTags`, `ContactSection`, `CheckIcon`, `InfoIcon`.
+- Shared: `Layout` (`page` class, `title`/`description` → `Seo`, optional `ref`), `PageHero`, `ProjectCard` (`home`/`list`), `Chip`/`ProjectChips`, `TechTags`, `ContactSection`, `CheckIcon`, `InfoIcon`, `Toast`.
 - `Seo.jsx` re-emits per-page head tags; when adding a tag, also add its selector to the removal list in `main.jsx`.
 
 ## Adding things
