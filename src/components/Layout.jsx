@@ -1,6 +1,7 @@
 import Header from './Header';
 import Footer from './Footer';
 import Seo from './Seo';
+import TopButton from './TopButton';
 
 // 키보드·화면 읽기 사용자가 반복되는 헤더를 건너뛰고 본문으로 바로 갈 수 있는 링크.
 // 주소에 #이 붙지 않도록 기본 동작은 막고, 본문(main)으로 초점만 옮깁니다.
@@ -25,6 +26,7 @@ export default function Layout({ page, title, description, ref, header = true, f
 				{children}
 			</main>
 			{footer && <Footer />}
+			<TopButton />
 		</div>
 	);
 }

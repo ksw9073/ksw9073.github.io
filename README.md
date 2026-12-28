@@ -129,8 +129,11 @@ Pretendard Variable · 한글과 영문이 같은 굵기·너비로 맞는 오�
   - 홈·목록·상세·프로필이 같은 데이터를 읽습니다. 상세 7개는 화면 하나(`ProjectDetail.jsx`)가 데이터만 바꿔 그립니다.
 - **React와 jQuery 역할 분리:**
   - 요소를 만들고 지우는 일은 React가 합니다.
-  - jQuery는 이미 그려진 요소의 이벤트·클래스만 다룹니다: 회사 탭, 태그 더보기, 등장 모션, 헤더 숨김/표시.
+  - jQuery는 이미 그려진 요소의 이벤트·클래스만 다룹니다: 회사 탭, 태그 더보기, 등장 모션, 헤더 숨김/표시, 맨 위로 버튼.
   - 각 스크립트는 정리 함수를 돌려줘서, 페이지를 오가도 이벤트가 겹치지 않습니다.
+- **채용 문의 팝업:** `<dialog>`(`showModal()`) 하나를 `App`에 두고, "채용 문의" 버튼(`InquiryButton`)이 공용 함수 `openInquiry()`(`src/utils/inquiry.js`)로 엽니다. 버튼 위치는 헤더(PC는 메뉴 오른쪽, 767px 이하는 햄버거 왼쪽, 420px 이하는 헤더에서 숨김), 767px 이하 사이드 메뉴 버튼 줄("전체 프로젝트 보기" 자리), 홈 연락처 버튼 줄 맨 앞입니다. 사이드 메뉴에서 열면 메뉴를 연 채 그 위에 팝업이 열리고, 닫으면 누른 버튼으로 초점이 돌아갑니다. 메뉴와 팝업이 겹쳐도 스크롤 잠금은 `src/utils/scroll-lock.js`가 개수를 세어 한 번만 걸고 풉니다. 회사명·연락처(필수)와 메시지(선택)를 Web3Forms(`https://api.web3forms.com/submit`)로 보내 메일로 받습니다(제목 `[포트폴리오] 채용 문의 - {회사명}`). 접근 키는 `site.js`의 `formKey`이고, 비우면 버튼과 팝업이 나오지 않습니다. 스팸 방지용 숨은 체크박스(`botcheck`)가 체크되면 보내지 않습니다.
+- **맨 위로 버튼:** 모든 페이지 오른쪽 아래. 화면 높이의 절반쯤 내려가면 나타나고, 누르면 맨 위로 올라간 뒤 본문(`#main`)으로 초점을 옮깁니다.
+- **방문 통계:** GoatCounter(`https://<statsCode>.goatcounter.com/count`). `site.js`의 `statsCode`가 있을 때만 스크립트를 불러오고 푸터 가운데에 안내 문구를 보입니다. 첫 로드 자동 집계는 끄고(`no_onload`) 주소가 바뀔 때마다 한 번씩 집계합니다. localhost에서는 집계되지 않습니다.
 - **주소:** `BrowserRouter`로 해시 없는 주소를 씁니다. GitHub Pages에서 상세 주소로 바로 들어와도 열리도록 빌드 때 `404.html`을 만듭니다.
 - **링크 미리보기:**
   - 빌드 때 주소별 HTML(`projects.html`, `profile.html`, `projects/<slug>.html`)을 만들어 head에 그 페이지의 제목·설명·주소를 넣습니다. 카카오톡 등 미리보기에 페이지별 제목이 보이게 하려는 목적입니다.
@@ -140,9 +143,9 @@ Pretendard Variable · 한글과 영문이 같은 굵기·너비로 맞는 오�
 ```
 src/
   pages/       Home · Projects · ProjectDetail · Profile · NotFound
-  components/  Layout · Header · Footer · Seo · PageHero · ProjectCard · Chip · TechTags · ContactSection 등
+  components/  Layout · Header · Footer · Seo · PageHero · ProjectCard · Chip · TechTags · ContactSection · InquiryButton · InquiryDialog · TopButton · Stats 등
   data/        projects.js · career.js · nav.js · site.js · seo.js
-  scripts/     filter.js · fold.js · reveal.js · header.js (jQuery)
+  scripts/     filter.js · fold.js · reveal.js · header.js · top.js (jQuery)
   styles/      global.css + <page>.css · <page>.responsive.css
 ```
 
@@ -189,6 +192,7 @@ AI가 지킬 규칙은 [`CLAUDE.md`](CLAUDE.md)에 적어 두었습니다.
 | 12-09 | 미디어쿼리를 `max-width` 한 방향으로 통일, 썸네일 교체 |
 | 12-10 | 데이터를 `src/data/`로 모음, 공통 컴포넌트(PageHero 등) 도입 |
 | 12-11 ~ 12-15 | 상세·프로필 구간별 시안 세부 반영 |
+| 12-23 | 채용 문의 팝업(Web3Forms)과 헤더·사이드 메뉴·연락처 버튼, 맨 위로 버튼, 방문 통계(GoatCounter) 추가 |
 
 ## 10. 다음 계획
 

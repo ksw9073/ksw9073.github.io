@@ -43,8 +43,8 @@ export function initStickyHeader(root) {
 
 	function update() {
 		waiting = false;
-		// 모바일 메뉴가 열린 동안(body 고정으로 스크롤 위치가 0이 됨)은 상태를 바꾸지 않습니다.
-		if ($html.hasClass('menu-open')) return;
+		// 모바일 메뉴·채용 문의 팝업이 열린 동안(body 고정으로 스크롤 위치가 0이 됨)은 상태를 바꾸지 않습니다.
+		if ($html.hasClass('menu-open') || $html.hasClass('modal-open')) return;
 		const y = window.scrollY;
 		const diff = y - lastY;
 		// 원래 헤더 높이. rem이라 좁은 화면(html 글자 크기 9px 이하)에서는 80px보다 작아지므로 그때그때 잽니다.

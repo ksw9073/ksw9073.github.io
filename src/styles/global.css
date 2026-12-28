@@ -53,11 +53,14 @@
 	/* 모바일 전체 메뉴 */
 	--c-menu-bg: rgba(0, 0, 0, 0.88);
 	--c-menu-line: rgba(255, 255, 255, 0.14);
-	--c-menu-text-80: rgba(255, 255, 255, 0.8);
 	--c-menu-text-60: rgba(255, 255, 255, 0.6);
 	--c-menu-text-55: rgba(255, 255, 255, 0.55);
 	--c-menu-text-35: rgba(255, 255, 255, 0.35);
 	--c-menu-btn-line: rgba(255, 255, 255, 0.4);
+	/* 채용 문의 팝업 뒤 배경 */
+	--c-dialog-backdrop: rgba(10, 12, 16, 0.64);
+	/* 입력 오류(문구·테두리) */
+	--c-error: #d93025;
 }
 
 /* 기본 */
@@ -73,7 +76,7 @@ body {
 	background: var(--c-white);
 	font-size: 1.6rem;
 }
-/* 메뉴 열림 중 스크롤 고정: iOS 사파리 대응으로 overflow 대신 position: fixed, top은 Header.jsx가 지정 */
+/* 메뉴·팝업 열림 중 스크롤 고정: iOS 사파리 대응으로 overflow 대신 position: fixed, top은 utils/scroll-lock.js가 지정 */
 body.is-locked {
 	position: fixed;
 	left: 0;
@@ -332,6 +335,34 @@ main[tabindex]:focus-visible {
 	gap: 3.6rem;
 	font-size: 1.5rem;
 }
+/* 오른쪽 묶음: 메뉴 + 채용 문의 버튼(+ 767 이하 햄버거) */
+.hd-acts {
+	display: flex;
+	align-items: center;
+	gap: 3.2rem;
+}
+/* 헤더 채용 문의 버튼 */
+.hd-inq {
+	flex: none;
+	height: 4rem;
+	padding: 0 1.8rem;
+	border: 0;
+	border-radius: 1rem;
+	background: var(--c-primary);
+	color: var(--c-white);
+	font-size: 1.5rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		scale 0.12s ease-out;
+}
+.hd-inq:hover {
+	background: var(--c-primary-hover);
+}
+.hd-inq:active {
+	scale: 0.97;
+}
 
 /* 삼선 버튼: 데스크톱 숨김, 터치 영역 44×44px */
 .menu-btn {
@@ -348,6 +379,15 @@ main[tabindex]:focus-visible {
 	}
 	.gnb {
 		display: none;
+	}
+	/* 채용 문의 버튼과 햄버거를 12px 간격으로 */
+	.hd-acts {
+		gap: 1.2rem;
+	}
+	.hd-inq {
+		height: 3.6rem;
+		padding: 0 1.4rem;
+		font-size: 1.4rem;
 	}
 	.menu-btn {
 		position: relative;
@@ -425,6 +465,12 @@ main[tabindex]:focus-visible {
 		width: 2rem;
 	}
 }
+/* 420px 이하: 헤더에는 햄버거만(채용 문의는 사이드 메뉴 버튼 줄 .mbtns .pri) */
+@media (max-width: 420px) {
+	.hd-inq {
+		display: none;
+	}
+}
 
 /* 모바일 전체 메뉴(767px 이하) */
 /* iOS 사파리 대응: fixed + translateX + visibility + dvh + safe-area */
@@ -464,6 +510,16 @@ main[tabindex]:focus-visible {
 		transform: translateX(0);
 		transition-delay: 0s;
 	}
+	/* 헤더 줄 아래 영역: 창 높이가 모자라면(가로 모드 등) 여기만 세로 스크롤, 끝에 닿아도 뒤 페이지로 넘어가지 않게 contain */
+	/* 헤더 줄(로고·닫기)은 메뉴 위에 고정된 채 보이고, 내용이 그 밑으로 지나가지 않게 스크롤 영역을 헤더 아래부터 둠 */
+	.side-menu-in {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
 	/* 메뉴 열림 중 헤더: 메뉴 위 고정, 투명 배경, 흰 로고·버튼 */
 	html.menu-open .site-header .hd-in {
 		position: fixed;
@@ -486,8 +542,10 @@ main[tabindex]:focus-visible {
 		outline-color: var(--c-primary-light);
 	}
 	/* 메뉴 목록: 현재 페이지는 흰색 + 아래 점, 나머지는 흐리게 */
+	/* 위 여백: 스크롤될 때 첫 항목이 헤더 줄에 붙지 않게 */
 	.mnav {
 		flex: 1;
+		padding-top: 3.2rem;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -529,28 +587,23 @@ main[tabindex]:focus-visible {
 		background: var(--c-white);
 	}
 	.mnav a:focus-visible,
-	.mfoot a:focus-visible {
+	.mfoot a:focus-visible,
+	.mfoot button:focus-visible {
 		outline-color: var(--c-primary-light);
 		outline-offset: 2px;
 		border-radius: 0.8rem;
 	}
-	/* 메뉴 아래: 메일, 버튼 2개, 저작권 */
+	/* 메뉴 아래: 버튼 2개(채용 문의·GitHub), 저작권. 아래 여백에 아이폰 홈 바 영역 더함 */
 	.mfoot {
 		padding: 3rem 3rem calc(3rem + env(safe-area-inset-bottom));
 		text-align: center;
-	}
-	.mfoot .mail {
-		display: block;
-		margin-bottom: 3rem;
-		font-size: 1.6rem;
-		font-weight: 500;
-		color: var(--c-menu-text-80);
 	}
 	.mbtns {
 		display: flex;
 		gap: 1.6rem;
 	}
-	.mbtns a {
+	.mbtns a,
+	.mbtns button {
 		flex: 1 1 0;
 		min-width: 0;
 		height: 5.4rem;
@@ -564,9 +617,25 @@ main[tabindex]:focus-visible {
 		font-size: 1.6rem;
 		font-weight: 500;
 	}
-	.mbtns a.pri {
+	/* 채용 문의(button): 헤더 채용 문의와 같은 파란색 */
+	.mbtns button {
+		padding: 0;
+		cursor: pointer;
+	}
+	.mbtns .pri {
 		background: var(--c-primary);
 		border-color: var(--c-primary);
+		transition:
+			background-color 0.2s,
+			border-color 0.2s,
+			scale 0.12s ease-out;
+	}
+	.mbtns .pri:hover {
+		background: var(--c-primary-hover);
+		border-color: var(--c-primary-hover);
+	}
+	.mbtns .pri:active {
+		scale: 0.97;
 	}
 	.mcopy {
 		margin: 2.4rem 0 0;
@@ -586,7 +655,8 @@ main[tabindex]:focus-visible {
 		height: 0.5rem;
 		margin: 1rem auto 0;
 	}
-	.mbtns a {
+	.mbtns a,
+	.mbtns button {
 		height: 5rem;
 		border-radius: 1rem;
 		font-size: 1.5rem;
@@ -603,10 +673,434 @@ main[tabindex]:focus-visible {
 	.mbtns {
 		gap: 1.2rem;
 	}
-	.mbtns a {
+	.mbtns a,
+	.mbtns button {
 		height: 4.6rem;
 		border-radius: 0.8rem;
 		font-size: 1.4rem;
+	}
+}
+/* 채용 문의 팝업(InquiryDialog, App에 하나): <dialog>는 최상위 층(top layer)이라 헤더·맨 위로 버튼보다 항상 위 */
+/* <dialog> 자체는 틀, 흰 카드(.inq-card)가 꽉 채움 */
+/* 창 높이를 넘으면 팝업 안에서 세로 스크롤(dvh 미지원 브라우저는 앞의 vh 사용). 끝에 닿아도 뒤 페이지는 스크롤되지 않게 contain */
+/* 둥근 모서리는 dialog의 border-radius가 스크롤 영역까지 잘라 줌. scrollbar-gutter: stable은 스크롤이 없을 때도 오른쪽만 비어 모서리와 어색해서 쓰지 않음 */
+.inq {
+	width: min(56rem, 100% - 3.2rem);
+	max-width: none;
+	max-height: calc(100vh - 4rem);
+	max-height: calc(100dvh - 4rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0;
+	border: 0;
+	border-radius: 2.4rem;
+	background: var(--c-white);
+	color: var(--c-text);
+}
+.inq[open] {
+	animation: inq-in 0.2s ease-out;
+}
+.inq::backdrop {
+	background: var(--c-dialog-backdrop);
+	animation: inq-fade 0.2s ease-out;
+}
+@keyframes inq-in {
+	from {
+		opacity: 0;
+		translate: 0 1.2rem;
+	}
+}
+@keyframes inq-fade {
+	from {
+		opacity: 0;
+	}
+}
+/* --inq-px: 좌우 안쪽 여백(600 이하는 사이트 .wrap과 같은 값, 고정 헤더를 카드 끝까지 넓힐 때도 씀) */
+.inq-card {
+	--inq-px: 3.6rem;
+	position: relative;
+	padding: 3.6rem var(--inq-px);
+	/* 좁은 폭에서 한글이 어절 중간(예: "드리겠습니/다.")에서 끊기지 않게 */
+	word-break: keep-all;
+}
+/* 닫기(X): PC는 카드 오른쪽 위(.inq-card 기준). 터치 영역은 작은 화면(루트 글자 축소)에서도 44px 고정 */
+.inq-x {
+	position: absolute;
+	top: 1.6rem;
+	right: 1.6rem;
+	flex: none;
+	width: 44px;
+	aspect-ratio: 1;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--c-text-3);
+	cursor: pointer;
+	transition:
+		color 0.2s,
+		scale 0.12s ease-out;
+}
+.inq-x:hover {
+	color: var(--c-text);
+}
+.inq-x:active {
+	scale: 0.97;
+}
+.inq-x:focus-visible {
+	border-radius: 50%;
+}
+.inq-x svg {
+	width: 2.4rem;
+	aspect-ratio: 1;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+.inq-title {
+	margin: 0;
+	padding-right: 44px;
+	font-size: 2.4rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.inq-desc {
+	margin-top: 0.8rem;
+	font-size: 1.4rem;
+	color: var(--c-text-3);
+}
+/* 실패 안내: 폼 위, 비어 있으면 자리 차지 없음 */
+.inq-msg p {
+	margin-top: 2rem;
+	padding: 1.2rem 1.4rem;
+	border-radius: 1rem;
+	background: var(--c-bg);
+	font-size: 1.4rem;
+	line-height: 1.6;
+	color: var(--c-text-2);
+}
+.inq-msg a {
+	color: var(--c-primary);
+	text-decoration: underline;
+	overflow-wrap: anywhere;
+}
+.inq-form {
+	display: grid;
+	gap: 1.6rem;
+	margin-top: 2.4rem;
+}
+/* --inq-fs·--inq-ph: 입력 글자·placeholder 크기(구간별로 바꿈) */
+.inq-field {
+	--inq-fs: 1.5rem;
+	--inq-ph: 1.4rem;
+	display: grid;
+	gap: 0.8rem;
+}
+.inq-field label {
+	font-size: 1.5rem;
+	font-weight: 500;
+}
+.inq-req {
+	margin-left: 0.2rem;
+	color: var(--c-primary);
+}
+/* 입력칸 감싸개: grid로 줄 높이 여백 없이 칸 높이만큼 */
+.inq-input {
+	display: grid;
+}
+.inq-field input,
+.inq-field textarea {
+	width: 100%;
+	height: 4.8rem;
+	padding: 0 1.4rem;
+	box-sizing: border-box;
+	border: 1px solid var(--c-line-2);
+	border-radius: 1rem;
+	background: var(--c-white);
+	color: var(--c-text);
+	font: inherit;
+	font-size: var(--inq-fs);
+	/* 브라우저 기본 모양(iOS 안쪽 그림자·둥근 기본 스타일) 제거 */
+	-webkit-appearance: none;
+	appearance: none;
+	box-shadow: none;
+	transition: border-color 0.2s;
+}
+.inq-field ::placeholder {
+	font-size: var(--inq-ph);
+	color: var(--c-text-5);
+}
+/* 높이를 rows·글자 크기와 무관하게 고정(iOS 우회 블록의 감싸는 칸 높이와 맞춤), 세로 크기 조절은 유지 */
+.inq-field textarea {
+	height: 14rem;
+	min-height: 14rem;
+	padding: 1.2rem 1.4rem;
+	line-height: 1.6;
+	resize: vertical;
+}
+/* 초점: 바깥 링 없이 테두리만 본문 글자색(검정 계열)으로(입력칸은 클릭에도 :focus-visible이 걸려 링이 겹쳐 보임) */
+.inq-field input:focus,
+.inq-field textarea:focus {
+	outline: none;
+	border-color: var(--c-text);
+}
+/* 입력 오류: 테두리(초점 중에도)와 칸 아래 한 줄 문구 */
+.inq-field [aria-invalid='true'],
+.inq-field [aria-invalid='true']:focus {
+	border-color: var(--c-error);
+}
+/* 오류가 없어도 한 줄 높이(글자 1.3rem × 줄간격 1.4)를 잡아 두어, 문구가 나타나도 아래 칸·버튼이 밀리지 않음 */
+.inq-err {
+	min-height: calc(1.3rem * 1.4);
+	font-size: 1.3rem;
+	line-height: 1.4;
+	color: var(--c-error);
+}
+/* 스팸 방지 칸: 화면 밖 */
+.inq-hp {
+	position: absolute;
+	left: -999rem;
+}
+/* 안내 문구(메시지 칸 바로 아래) */
+.inq-note {
+	font-size: 1.3rem;
+	color: var(--c-text-4);
+}
+/* 문의하기·닫기 버튼: 폼 너비 전체 */
+.inq-submit {
+	width: 100%;
+	height: 5.2rem;
+	padding: 0 2.4rem;
+	border: 0;
+	border-radius: 1rem;
+	background: var(--c-primary);
+	color: var(--c-white);
+	font-family: inherit;
+	font-size: 1.6rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		scale 0.12s ease-out;
+}
+.inq-submit:hover {
+	background: var(--c-primary-hover);
+}
+.inq-submit:active {
+	scale: 0.97;
+}
+.inq-submit:disabled {
+	background: var(--c-disabled);
+	cursor: default;
+	scale: 1;
+}
+/* 전달 완료 */
+.inq-done {
+	display: grid;
+	gap: 2.4rem;
+	margin-top: 1.6rem;
+}
+.inq-done p {
+	font-size: 1.6rem;
+	line-height: 1.6;
+	color: var(--c-text-2);
+}
+/* 900px 이하: 제목만 한 단계 줄임(프로젝트 카드 제목 24→22px과 같은 비율) */
+@media (max-width: 900px) {
+	.inq-title {
+		font-size: 2.2rem;
+	}
+}
+/* 767px 이하: 제목 + 닫기를 한 줄로(구분선·위 고정 헤더는 600px 이하부터) */
+@media (max-width: 767px) {
+	/* 위 구간 값 되돌림 */
+	.inq-x {
+		position: static;
+	}
+	.inq-title {
+		padding-right: 0;
+	}
+
+	.inq-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.2rem;
+	}
+	/* 닫기: 아이콘이 카드 여백선에 맞고 줄 높이를 키우지 않게 터치 영역 여유만큼 바깥으로 */
+	.inq-x {
+		margin: calc((44px - 2.2rem) / -2);
+		margin-left: 0;
+	}
+	/* 글자: 제목·완료 문구 한 단계 줄임(본문 16→15px 단계와 같음) */
+	.inq-title {
+		font-size: 2.1rem;
+	}
+	.inq-done p {
+		font-size: 1.5rem;
+	}
+}
+/* 600px 이하: 팝업을 화면 가득(뒤 배경 dim은 가려짐), 한 줄 헤더는 스크롤 중에도 위에 고정 */
+@media (max-width: 600px) {
+	.inq {
+		inset: 0;
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		max-height: none;
+		margin: 0;
+		border-radius: 0;
+	}
+	/* 초점이 간 입력칸이 고정 헤더 밑에 가리지 않게 스크롤 위치를 헤더 높이만큼 띄움 */
+	.inq {
+		scroll-padding-top: 8rem;
+	}
+	.inq-card {
+		padding: 3rem var(--inq-px);
+		padding-top: 0;
+	}
+	/* 고정 헤더: 카드 좌우 여백만큼 넓혀 끝까지 배경·구분선 */
+	.inq-head {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		margin: 0 calc(var(--inq-px) * -1) 2.4rem;
+		padding: 1.2rem var(--inq-px);
+		border-bottom: 1px solid var(--c-line);
+		background: var(--c-white);
+	}
+	.inq-title {
+		font-size: 1.9rem;
+		font-weight: 500;
+	}
+	/* 닫기: 헤더 높이는 터치 영역(44px)대로, 오른쪽 맞춤만 유지 */
+	.inq-x {
+		margin-block: 0;
+	}
+	/* 카드가 화면 높이를 채우는 세로 flex. 좌우 여백은 사이트 .wrap과 같게, 아래 여백(--inq-pb)에 아이폰 홈 바 영역 더함 */
+	.inq-card {
+		--inq-px: 2.4rem;
+		--inq-pb: calc(3rem + env(safe-area-inset-bottom));
+		box-sizing: border-box;
+		min-height: 100%;
+		display: flex;
+		flex-direction: column;
+		padding-bottom: var(--inq-pb);
+	}
+	/* 폼이 남은 높이를 채우고, 버튼 영역은 margin-top: auto로 맨 아래에 */
+	.inq-form {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	/* 내용이 짧으면 맨 아래, 스크롤되면 안내 문구 아래(최소 간격 = 칸 사이 1.6rem + 0.8rem) */
+	.inq-actions {
+		margin-top: auto;
+		padding-top: 0.8rem;
+	}
+}
+/* 479px 이하: 안쪽 여백 줄임, 글자 한 단계 줄임(사이트 본문 15→14px·카드 제목 21→18px 단계와 같음) */
+@media (max-width: 479px) {
+	.inq-card {
+		--inq-px: 2rem;
+		--inq-pb: calc(2.8rem + env(safe-area-inset-bottom));
+	}
+	.inq-field {
+		--inq-fs: 1.4rem;
+		--inq-ph: 1.3rem;
+	}
+	.inq-title {
+		font-size: 1.8rem;
+	}
+	.inq-desc,
+	.inq-field label,
+	.inq-msg p {
+		font-size: 1.3rem;
+	}
+	.inq-note,
+	.inq-err {
+		font-size: 1.2rem;
+	}
+	.inq-err {
+		min-height: calc(1.2rem * 1.4);
+	}
+	.inq-done p {
+		font-size: 1.4rem;
+	}
+	.inq-submit {
+		font-size: 1.5rem;
+	}
+}
+/* 420px 이하: 버튼 글자 한 단계 더(사이트 버튼 15→14px 단계와 같음) */
+/* 연락처 오류 문구가 400px 안팎부터 두 줄이 되므로(실측: 420 이상 1줄, 391·361·340·320·280은 2줄) 오류 자리를 두 줄 높이로 */
+@media (max-width: 420px) {
+	.inq-submit {
+		font-size: 1.4rem;
+	}
+	.inq-err {
+		min-height: calc(1.2rem * 1.4 * 2);
+	}
+}
+/* 루트 글자 9·8.5·8px 구간: 입력 글자·placeholder를 14·13px 그대로(루트 10px 기준 rem에 10/루트 곱함) */
+@media (max-width: 390px) {
+	.inq-field {
+		--inq-fs: calc(1.4rem * 10 / 9);
+		--inq-ph: calc(1.3rem * 10 / 9);
+	}
+}
+@media (max-width: 360px) {
+	.inq-field {
+		--inq-fs: calc(1.4rem * 10 / 8.5);
+		--inq-ph: calc(1.3rem * 10 / 8.5);
+	}
+}
+@media (max-width: 320px) {
+	.inq-field {
+		--inq-fs: calc(1.4rem * 10 / 8);
+		--inq-ph: calc(1.3rem * 10 / 8);
+	}
+}
+/* iOS 확대 방지용 우회, 문제 시 이 블록 삭제 */
+@supports (-webkit-touch-callout: none) {
+	/* iOS 사파리는 입력칸 글자가 16px 미만이면 포커스 시 화면이 확대되어, root 글자 단계가 줄어드는 구간에서도 계산값 16px 이상 유지 */
+	.inq-field {
+		--inq-s: calc(15 / 16);
+	}
+	.inq-input {
+		display: block;
+		height: 4.8rem;
+	}
+	.inq-input.is-area {
+		height: 14rem;
+	}
+	.inq-field input,
+	.inq-field textarea {
+		display: block;
+		width: calc(100% / var(--inq-s));
+		height: calc(4.8rem / var(--inq-s));
+		padding: 0 calc(1.4rem / var(--inq-s));
+		border-width: calc(1px / var(--inq-s));
+		border-radius: calc(1rem / var(--inq-s));
+		font-size: calc(var(--inq-fs) / var(--inq-s));
+		transform: scale(var(--inq-s));
+		transform-origin: left top;
+	}
+	.inq-field ::placeholder {
+		font-size: calc(var(--inq-ph) / var(--inq-s));
+	}
+	.inq-field textarea {
+		height: calc(14rem / var(--inq-s));
+		min-height: 0;
+		padding: calc(1.2rem / var(--inq-s)) calc(1.4rem / var(--inq-s));
+	}
+	@media (max-width: 479px) {
+		.inq-field {
+			--inq-s: calc(14 / 16);
+		}
 	}
 }
 
@@ -913,19 +1407,102 @@ a.flink:hover > span {
 	gap: 0.8rem 2.4rem;
 	padding-top: 1.6rem;
 	padding-bottom: 1.6rem;
+	/* 맨 아래에서 오른쪽 맨 위로 버튼(.top-btn)에 글자가 가리지 않도록 비워 둠 */
+	padding-right: 12rem;
 	color: var(--c-line-3);
 	font-size: 1.3rem;
+}
+/* 방문 통계 안내(site.statsCode가 있을 때만): 저작권과 업데이트 사이 가운데 */
+.site-footer .stats-note {
+	flex: 1;
+	text-align: center;
+	font-size: 1.2rem;
+	color: var(--c-text-5);
 }
 /* 767px 이하 */
 @media (max-width: 767px) {
 	.site-footer .bar {
 		min-height: 6rem;
-		padding: 0 2rem;
+		/* 위아래 여백은 기본값 유지(통계 안내가 붙으면 두 줄이 됨) */
+		padding-left: 2rem;
+		padding-right: 8rem;
+	}
+	/* 한 줄에 다 들어가지 않아 통계 안내는 아래 줄 가운데로 */
+	.site-footer .stats-note {
+		order: 1;
+		flex-basis: 100%;
 	}
 }
 /* 479px 이하 */
 @media (max-width: 479px) {
 	.site-footer .bar {
 		min-height: 5.6rem;
+	}
+}
+
+/* 맨 위로 버튼(TopButton, 모든 페이지): 화면 절반쯤 내려가면 .is-show로 나타남(top.js) */
+/* 숨김은 opacity + visibility라 초점이 가지 않고, 모바일 메뉴(z-index 89)보다 아래, 팝업(<dialog>, 최상위 층)보다 아래 */
+.top-btn {
+	position: fixed;
+	right: 4rem;
+	bottom: 4rem;
+	z-index: 80;
+	width: 5.2rem;
+	aspect-ratio: 1;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	border: 1px solid var(--c-line-2);
+	border-radius: 50%;
+	background: var(--c-white);
+	color: var(--c-text);
+	/* 검은 연락처·푸터 위에서도 흰 원이 또렷하도록 그림자만 둠 */
+	box-shadow: 0 0.6rem 1.6rem -0.8rem rgba(17, 20, 24, 0.25);
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	translate: 0 0.8rem;
+	transition:
+		opacity 0.18s ease-out,
+		translate 0.18s ease-out,
+		visibility 0s 0.18s,
+		border-color 0.12s ease-out,
+		color 0.12s ease-out,
+		scale 0.12s ease-out;
+}
+.top-btn.is-show {
+	opacity: 1;
+	visibility: visible;
+	translate: 0 0;
+	transition-delay: 0s;
+}
+.top-btn svg {
+	width: 2.2rem;
+	aspect-ratio: 1;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+@media (hover: hover) and (pointer: fine) {
+	.top-btn:hover {
+		border-color: var(--c-primary);
+		color: var(--c-primary);
+	}
+}
+.top-btn:active {
+	scale: 0.97;
+}
+.top-btn:focus-visible {
+	outline-offset: 0.3rem;
+	border-radius: 50%;
+}
+/* 767px 이하 */
+@media (max-width: 767px) {
+	.top-btn {
+		right: 1.6rem;
+		bottom: 1.6rem;
 	}
 }
