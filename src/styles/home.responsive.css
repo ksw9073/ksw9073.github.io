@@ -1027,7 +1027,7 @@
 		height: 4.2rem;
 	}
 }
-/* ~479 */
+/* ~420 */
 @media (max-width: 420px) {
 	.page-home .hb-intro {
 		grid-column: 1 / -1;

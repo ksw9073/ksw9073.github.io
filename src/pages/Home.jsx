@@ -12,7 +12,6 @@ import { initReveal } from '../scripts/reveal';
 import '../styles/home.css';
 import '../styles/home.responsive.css';
 
-// "이런 작업을 해 왔습니다" 카드 4개
 const services = [
 	{
 		title: '반응형 · 적응형 퍼블리싱',
@@ -36,7 +35,6 @@ const services = [
 	},
 ];
 
-// 사용 기술 묶음
 const skillGroups = [
 	{ title: 'Skills', tags: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'jQuery'] },
 	{
@@ -60,7 +58,6 @@ const skillGroups = [
 	},
 ];
 
-// GitHub 로고 아이콘
 function GitHubIcon() {
 	return (
 		<svg aria-hidden="true" fill="currentColor" height="18" viewBox="0 0 24 24" width="18">
@@ -69,7 +66,7 @@ function GitHubIcon() {
 	);
 }
 
-// 히어로 아래쪽 카드의 "구현 역량" 4가지(움직임은 CSS)
+// 히어로 "구현 역량" 4가지(움직임은 CSS)
 const abilities = [
 	{ id: 'chart', name: '대시보드 차트', sub: 'Chart.js 커스텀' },
 	{ id: 'timer', name: '인증 카운트다운', sub: '유효성 · 타이머' },
@@ -77,7 +74,7 @@ const abilities = [
 	{ id: 'toast', name: '팝업 · 토스트', sub: '모달 · 알림' },
 ];
 
-// 구현 역량 한 칸의 그림. 장식이라 스크린리더에는 읽히지 않게 합니다.
+// 구현 역량 그림(장식, 화면 읽기 제외)
 function AbilityDemo({ id }) {
 	if (id === 'chart') {
 		return (
@@ -130,7 +127,7 @@ function AbilityDemo({ id }) {
 	);
 }
 
-// 첫 화면: 소개 카드 1장과 작업 카드 3장을 모자이크(벤토) 배치로 보여 줍니다.
+// 첫 화면: 소개 1장 + 작업 카드 3장 벤토 배치
 function HeroSection() {
 	return (
 		<section className="hero-sec">
@@ -210,7 +207,6 @@ function HeroSection() {
 	);
 }
 
-// 대표 프로젝트 영역
 function FeaturedSection() {
 	return (
 		<section className="feat-sec">
@@ -233,7 +229,6 @@ function FeaturedSection() {
 	);
 }
 
-// 작업 분야 카드 한 개
 function ServiceCard({ item }) {
 	return (
 		<div className="svc-card rv">
@@ -248,7 +243,6 @@ function ServiceCard({ item }) {
 	);
 }
 
-// "이런 작업을 해 왔습니다" 영역
 function ServiceSection() {
 	return (
 		<section className="svc-sec">
@@ -266,13 +260,12 @@ function ServiceSection() {
 	);
 }
 
-// 경력 타임라인 항목 한 개
 function CareerItem({ item }) {
 	return (
 		<div className="tl-item">
 			<p className="tl-period muted">{item.period}</p>
 			<h3 className="tl-company">
-				{/* 회사명과 뒤 공백을 한 글자 덩어리로 두어야 원래와 같은 글자 간격으로 그려집니다. */}
+				{/* 회사명과 뒤 공백을 한 문자열로 둬야 글자 간격이 원래와 같음 */}
 				{`${item.company} `}
 				<span className="tl-role muted">{item.role}</span>
 			</h3>
@@ -281,7 +274,6 @@ function CareerItem({ item }) {
 	);
 }
 
-// 기술 태그 묶음(제목 + 태그 목록)
 function TagGroup({ group }) {
 	return (
 		<>
@@ -291,7 +283,6 @@ function TagGroup({ group }) {
 	);
 }
 
-// 경력 · 사용 기술 두 칸 영역
 function CareerSkillSection() {
 	return (
 		<section className="career-sec">
@@ -325,7 +316,6 @@ function CareerSkillSection() {
 export default function Home() {
 	const pageRef = useRef(null);
 
-	// 스크롤 등장 모션 연결(.rv 요소). 페이지를 떠나면 정리 함수가 관찰을 멈춥니다.
 	useEffect(() => initReveal(pageRef.current), []);
 
 	return (

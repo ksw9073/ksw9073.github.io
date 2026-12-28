@@ -1,5 +1,5 @@
-// 사이트 공통 정보. 헤더·푸터·연락처·프로필·채용 문의·방문 통계가 함께 씁니다.
-// 경력기술서 PDF(career) 경로는 public/ 기준이라 asset()으로 감싸서 씁니다.
+// 사이트 공통 정보
+// career(PDF)는 public 기준이라 asset()으로 감쌈
 export const site = {
 	name: '김성우',
 	nameEn: 'Kim Sungwoo',
@@ -9,8 +9,8 @@ export const site = {
 	copyright: '© 2026 Kim Sungwoo',
 	updated: 'Last updated 2026.12',
 	career: 'pdf/career.pdf',
-	// 채용 문의 폼(Web3Forms) 접근 키. 비우면 "채용 문의" 버튼과 팝업을 그리지 않습니다.
+	// Web3Forms 접근 키(비우면 채용 문의 버튼·팝업 없음)
 	formKey: '20bda276-75e1-4a7b-a71d-0dd2b71bb32f',
-	// 방문 통계(GoatCounter) 코드. https://<코드>.goatcounter.com 의 <코드> 부분이고, 비우면 스크립트와 푸터 안내 문구를 넣지 않습니다.
+	// GoatCounter 코드(https://<코드>.goatcounter.com, 비우면 통계·푸터 안내 없음)
 	statsCode: 'ksw9073',
 };

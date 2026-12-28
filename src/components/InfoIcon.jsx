@@ -1,4 +1,4 @@
-// 안내(i) 아이콘(장식용이라 화면 읽기에서는 숨깁니다).
+// 장식용 안내(i) 아이콘(화면 읽기 제외)
 export default function InfoIcon() {
 	return (
 		<svg

@@ -93,7 +93,7 @@
 	font-weight: 700;
 	line-height: 1.35;
 }
-/* 소개문 3줄 말줄임(overflow: hidden 대신 스크롤 영역을 만들지 않는 clip) */
+/* 소개문 3줄 말줄임(스크롤 영역을 만들지 않는 clip) */
 .page-projects .desc {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;

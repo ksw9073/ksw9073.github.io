@@ -619,7 +619,7 @@
 	letter-spacing: -0.02em;
 	word-break: keep-all;
 }
-/* 소개문 3줄 말줄임(overflow: hidden 대신 스크롤 영역을 만들지 않는 clip) */
+/* 소개문 3줄 말줄임(스크롤 영역을 만들지 않는 clip) */
 .page-home .pdesc {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
@@ -880,7 +880,7 @@
 	border: 1px solid var(--c-menu-btn-line);
 	color: var(--c-white);
 }
-/* hover: 채용 문의(흰 버튼)는 파란 배경, GitHub(선 버튼)은 흰 배경으로 색만 바뀜 */
+/* hover: 채용 문의는 파란 배경, GitHub은 흰 배경 */
 .page-home .contact .contact-btn:hover {
 	background: var(--c-primary);
 	color: var(--c-white);
@@ -894,7 +894,7 @@
 .page-home .contact a:focus-visible {
 	outline-color: var(--c-white);
 }
-/* 채용 문의 버튼(첫 버튼). 색·높이·모양은 .contact-btn(흰 배경)을 따르고 button 기본 모양만 지움 */
+/* 채용 문의(button): 모양은 .contact-btn을 따르고 button 기본 모양만 지움 */
 .page-home .contact .contact-btn.pri {
 	border: 0;
 	font-family: inherit;

@@ -1,6 +1,6 @@
-// 경력 데이터. 홈 경력 타임라인·프로필 경력·프로젝트 목록 필터 탭이 이 파일을 읽습니다(최신 회사 먼저).
-// projects: slug가 있으면 이름·기간을 data/projects.js에서 가져오고, 상세가 없는 항목만 name·period를 직접 씁니다.
-// brief: 홈 타임라인의 한 줄 소개, summary: 프로필의 소개
+// 경력 데이터(최신 회사 먼저). 홈 타임라인·프로필·목록 탭이 읽음
+// projects: slug가 있으면 이름·기간을 projects.js에서, 없으면 name·period를 직접
+// brief: 홈 타임라인 한 줄, summary: 프로필 소개
 export const careers = [
 	{
 		id: 'fv',

@@ -177,7 +177,7 @@
 		height: 5rem;
 		padding: 0 1.6rem;
 	}
-	/* 경력: 타임라인 대신 가로선 목록(601·480·421·280 보드 공통), 회사마다 1px 위쪽 선 */
+	/* 경력: 타임라인 대신 가로선 목록, 회사마다 위쪽 1px 선 */
 	.page-profile .career-h {
 		margin-bottom: 4rem;
 	}
@@ -198,7 +198,7 @@
 	.page-profile .yr {
 		display: none;
 	}
-	/* 회사명: 768~900 값(2.2rem, 아래 0.8rem) 되돌림 */
+	/* 회사명: 768~900 값 되돌림 */
 	.page-profile .cn {
 		margin: 0;
 		font-size: 2.4rem;

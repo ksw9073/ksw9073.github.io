@@ -1,4 +1,4 @@
-// 체크 표시 아이콘(장식용이라 화면 읽기에서는 숨깁니다).
+// 장식용 체크 아이콘(화면 읽기 제외)
 export default function CheckIcon({ size, strokeWidth }) {
 	return (
 		<svg

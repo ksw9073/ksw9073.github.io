@@ -1,6 +1,6 @@
 /* 색상 변수 */
 :root {
-	/* 헤더 막대 높이(구간별로 바뀜, 헤더 미디어 쿼리에서 지정) + 아래 선 1px: 헤더 자리, 모바일 메뉴 위 여백, 상세 사이드 sticky 위치 계산용 */
+	/* 헤더 높이(막대 + 아래 선 1px): 헤더 자리·메뉴 위 여백·상세 sticky에 씀 */
 	--hd-bar: 8rem;
 	--hd-h: calc(var(--hd-bar) + 1px);
 	/* 기본 */
@@ -64,7 +64,7 @@
 }
 
 /* 기본 */
-/* box-sizing은 전체가 아닌 필요한 요소에만(시안 기준) */
+/* box-sizing은 필요한 요소에만(시안 기준) */
 /* 가로 회전 시 글자 자동 확대 방지 */
 html {
 	-webkit-text-size-adjust: 100%;
@@ -76,7 +76,7 @@ body {
 	background: var(--c-white);
 	font-size: 1.6rem;
 }
-/* 메뉴·팝업 열림 중 스크롤 고정: iOS 사파리 대응으로 overflow 대신 position: fixed, top은 utils/scroll-lock.js가 지정 */
+/* 메뉴·팝업 열림 중 스크롤 고정(iOS 대응으로 fixed, top은 scroll-lock.js) */
 body.is-locked {
 	position: fixed;
 	left: 0;
@@ -87,7 +87,6 @@ a {
 	color: inherit;
 	text-decoration: none;
 }
-/* 버튼 글꼴은 브라우저 기본값 대신 상속 */
 button {
 	font-family: inherit;
 }
@@ -116,7 +115,7 @@ button:focus-visible,
 	outline-offset: 0.3rem;
 	border-radius: 0.4rem;
 }
-/* main 초점 테두리 제거: [tabindex]:focus-visible(0,2,0)보다 우선하도록 main[tabindex] */
+/* main 초점 테두리 제거([tabindex]:focus-visible보다 우선하게 main[tabindex]) */
 main:focus,
 main:focus-visible,
 main[tabindex]:focus,
@@ -139,7 +138,7 @@ main[tabindex]:focus-visible {
 .skip-link:focus {
 	top: 1.6rem;
 }
-/* 동작 줄이기 설정: 전환·애니메이션 최소화 */
+/* 동작 줄이기 설정 */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -195,7 +194,7 @@ main[tabindex]:focus-visible {
 .muted {
 	color: var(--c-text-4);
 }
-/* 프로젝트 썸네일(홈 카드·목록·상세 상단 공통): 16:10, 위쪽 기준으로 자름 */
+/* 프로젝트 썸네일 공통: 16:10, 위쪽 기준 */
 .thumb {
 	display: block;
 	width: 100%;
@@ -203,7 +202,7 @@ main[tabindex]:focus-visible {
 	object-fit: cover;
 	object-position: top;
 }
-/* 프로젝트 마크(홈 카드·목록 공통): 기여도 파랑, 형태 갈색(.br) */
+/* 프로젝트 칩: 기여도 파랑, 형태 갈색(.br) */
 .chips {
 	display: flex;
 	gap: 0.6rem;
@@ -228,7 +227,7 @@ main[tabindex]:focus-visible {
 	}
 }
 
-/* 좁은 화면: 루트 글자 크기 축소로 rem 값 전체 축소 */
+/* 좁은 화면: 루트 글자 축소로 rem 전체 축소 */
 @media (max-width: 390px) {
 	html {
 		font-size: 9px;
@@ -246,7 +245,7 @@ main[tabindex]:focus-visible {
 }
 
 /* 헤더 */
-/* 헤더가 fixed로 바뀌어도 아래 내용이 밀리지 않게 자리 확보 */
+/* fixed로 바뀌어도 아래 내용이 밀리지 않게 자리 확보 */
 .site-header {
 	height: var(--hd-h);
 }
@@ -259,7 +258,7 @@ main[tabindex]:focus-visible {
 		background-color 0.3s,
 		border-color 0.3s;
 }
-/* 홈: 히어로 배경과 같은 색, 아래 선 없음(F안) */
+/* 홈: 히어로 배경색, 아래 선 없음 */
 .site-header.is-home {
 	background: var(--c-hero-bg);
 }
@@ -330,12 +329,12 @@ main[tabindex]:focus-visible {
 .gnb a[aria-current='page'] {
 	color: var(--c-primary);
 }
-/* 홈 외 페이지: 메뉴 글자·간격 작게(시안) */
+/* 홈 외 페이지: 메뉴 글자·간격 작게 */
 .site-header:not(.is-home) .gnb {
 	gap: 3.6rem;
 	font-size: 1.5rem;
 }
-/* 오른쪽 묶음: 메뉴 + 채용 문의 버튼(+ 767 이하 햄버거) */
+/* 오른쪽 묶음: 메뉴 + 채용 문의(+ 767 이하 햄버거) */
 .hd-acts {
 	display: flex;
 	align-items: center;
@@ -364,7 +363,7 @@ main[tabindex]:focus-visible {
 	scale: 0.97;
 }
 
-/* 삼선 버튼: 데스크톱 숨김, 터치 영역 44×44px */
+/* 삼선 버튼: 데스크톱 숨김, 터치 영역 44px */
 .menu-btn {
 	display: none;
 }
@@ -380,7 +379,6 @@ main[tabindex]:focus-visible {
 	.gnb {
 		display: none;
 	}
-	/* 채용 문의 버튼과 햄버거를 12px 간격으로 */
 	.hd-acts {
 		gap: 1.2rem;
 	}
@@ -465,7 +463,7 @@ main[tabindex]:focus-visible {
 		width: 2rem;
 	}
 }
-/* 420px 이하: 헤더에는 햄버거만(채용 문의는 사이드 메뉴 버튼 줄 .mbtns .pri) */
+/* 420px 이하: 헤더는 햄버거만(채용 문의는 메뉴 안 버튼) */
 @media (max-width: 420px) {
 	.hd-inq {
 		display: none;
@@ -473,7 +471,7 @@ main[tabindex]:focus-visible {
 }
 
 /* 모바일 전체 메뉴(767px 이하) */
-/* iOS 사파리 대응: fixed + translateX + visibility + dvh + safe-area */
+/* iOS 대응: fixed + translateX + visibility + dvh + safe-area */
 .side-menu {
 	display: none;
 }
@@ -510,8 +508,7 @@ main[tabindex]:focus-visible {
 		transform: translateX(0);
 		transition-delay: 0s;
 	}
-	/* 헤더 줄 아래 영역: 창 높이가 모자라면(가로 모드 등) 여기만 세로 스크롤, 끝에 닿아도 뒤 페이지로 넘어가지 않게 contain */
-	/* 헤더 줄(로고·닫기)은 메뉴 위에 고정된 채 보이고, 내용이 그 밑으로 지나가지 않게 스크롤 영역을 헤더 아래부터 둠 */
+	/* 높이가 모자라면 헤더 줄 아래만 스크롤(내용이 헤더 밑으로 지나가지 않게), contain으로 뒤 페이지 스크롤 막음 */
 	.side-menu-in {
 		flex: 1;
 		min-height: 0;
@@ -542,7 +539,7 @@ main[tabindex]:focus-visible {
 		outline-color: var(--c-primary-light);
 	}
 	/* 메뉴 목록: 현재 페이지는 흰색 + 아래 점, 나머지는 흐리게 */
-	/* 위 여백: 스크롤될 때 첫 항목이 헤더 줄에 붙지 않게 */
+	/* 스크롤될 때 첫 항목이 헤더 줄에 붙지 않게 */
 	.mnav {
 		flex: 1;
 		padding-top: 3.2rem;
@@ -593,7 +590,7 @@ main[tabindex]:focus-visible {
 		outline-offset: 2px;
 		border-radius: 0.8rem;
 	}
-	/* 메뉴 아래: 버튼 2개(채용 문의·GitHub), 저작권. 아래 여백에 아이폰 홈 바 영역 더함 */
+	/* 메뉴 아래: 버튼 2개·저작권, 아래 여백에 홈 바 영역 */
 	.mfoot {
 		padding: 3rem 3rem calc(3rem + env(safe-area-inset-bottom));
 		text-align: center;
@@ -617,7 +614,7 @@ main[tabindex]:focus-visible {
 		font-size: 1.6rem;
 		font-weight: 500;
 	}
-	/* 채용 문의(button): 헤더 채용 문의와 같은 파란색 */
+	/* 채용 문의: 헤더 버튼과 같은 파랑 */
 	.mbtns button {
 		padding: 0;
 		cursor: pointer;
@@ -680,11 +677,10 @@ main[tabindex]:focus-visible {
 		font-size: 1.4rem;
 	}
 }
-/* 채용 문의 팝업(InquiryDialog, App에 하나): <dialog>는 최상위 층(top layer)이라 헤더·맨 위로 버튼보다 항상 위 */
+/* 채용 문의 팝업(InquiryDialog): <dialog>는 최상위 층이라 헤더·Top 버튼보다 위 */
 /* 폼은 전환 없이 즉시 변경(의도) */
-/* <dialog> 자체는 틀, 흰 카드(.inq-card)가 꽉 채움 */
-/* 창 높이를 넘으면 팝업 안에서 세로 스크롤(dvh 미지원 브라우저는 앞의 vh 사용). 끝에 닿아도 뒤 페이지는 스크롤되지 않게 contain */
-/* 둥근 모서리는 dialog의 border-radius가 스크롤 영역까지 잘라 줌. scrollbar-gutter: stable은 스크롤이 없을 때도 오른쪽만 비어 모서리와 어색해서 쓰지 않음 */
+/* 창보다 높으면 팝업 안에서 스크롤(dvh 미지원은 vh), contain으로 뒤 페이지 스크롤 막음 */
+/* scrollbar-gutter: stable은 스크롤이 없을 때 오른쪽만 비어 쓰지 않음 */
 .inq {
 	width: min(56rem, 100% - 3.2rem);
 	max-width: none;
@@ -716,15 +712,15 @@ main[tabindex]:focus-visible {
 		opacity: 0;
 	}
 }
-/* --inq-px: 좌우 안쪽 여백(600 이하는 사이트 .wrap과 같은 값, 고정 헤더를 카드 끝까지 넓힐 때도 씀) */
+/* --inq-px: 좌우 안쪽 여백(고정 헤더를 카드 끝까지 넓힐 때도 씀) */
 .inq-card {
 	--inq-px: 3.6rem;
 	position: relative;
 	padding: 3.6rem var(--inq-px);
-	/* 좁은 폭에서 한글이 어절 중간(예: "드리겠습니/다.")에서 끊기지 않게 */
+	/* 한글이 어절 중간에서 끊기지 않게 */
 	word-break: keep-all;
 }
-/* 닫기(X): PC는 카드 오른쪽 위(.inq-card 기준). 터치 영역은 작은 화면(루트 글자 축소)에서도 44px 고정 */
+/* 닫기: PC는 카드 오른쪽 위, 터치 영역은 루트 글자 축소와 무관하게 44px */
 .inq-x {
 	position: absolute;
 	top: 1.6rem;
@@ -770,7 +766,7 @@ main[tabindex]:focus-visible {
 	font-size: 1.4rem;
 	color: var(--c-text-3);
 }
-/* 실패 안내: 폼 위, 비어 있으면 자리 차지 없음 */
+/* 실패 안내(비어 있으면 자리 없음) */
 .inq-msg p {
 	margin-top: 2rem;
 	padding: 1.2rem 1.4rem;
@@ -790,7 +786,7 @@ main[tabindex]:focus-visible {
 	gap: 1.6rem;
 	margin-top: 2.4rem;
 }
-/* --inq-fs·--inq-ph: 입력 글자·placeholder 크기(구간별로 바꿈) */
+/* 입력 글자·placeholder 크기(구간별) */
 .inq-field {
 	--inq-fs: 1.5rem;
 	--inq-ph: 1.4rem;
@@ -805,7 +801,7 @@ main[tabindex]:focus-visible {
 	margin-left: 0.2rem;
 	color: var(--c-primary);
 }
-/* 입력칸 감싸개: grid로 줄 높이 여백 없이 칸 높이만큼 */
+/* 입력칸 감싸개: grid로 줄 높이 여백 제거 */
 .inq-input {
 	display: grid;
 }
@@ -821,7 +817,7 @@ main[tabindex]:focus-visible {
 	color: var(--c-text);
 	font: inherit;
 	font-size: var(--inq-fs);
-	/* 브라우저 기본 모양(iOS 안쪽 그림자·둥근 기본 스타일) 제거 */
+	/* 브라우저 기본 모양(iOS 안쪽 그림자 등) 제거 */
 	-webkit-appearance: none;
 	appearance: none;
 	box-shadow: none;
@@ -830,7 +826,7 @@ main[tabindex]:focus-visible {
 	font-size: var(--inq-ph);
 	color: var(--c-text-5);
 }
-/* 높이를 rows·글자 크기와 무관하게 고정(iOS 우회 블록의 감싸는 칸 높이와 맞춤), 세로 크기 조절은 유지 */
+/* 높이 고정(iOS 우회 블록의 감싸개 높이와 맞춤), 세로 크기 조절은 유지 */
 .inq-field textarea {
 	height: 14rem;
 	min-height: 14rem;
@@ -838,18 +834,18 @@ main[tabindex]:focus-visible {
 	line-height: 1.6;
 	resize: vertical;
 }
-/* 초점: 바깥 링 없이 테두리만 본문 글자색(검정 계열)으로(입력칸은 클릭에도 :focus-visible이 걸려 링이 겹쳐 보임) */
+/* 초점: 링 없이 테두리만 진하게(입력칸은 클릭에도 :focus-visible이라 링이 겹침) */
 .inq-field input:focus,
 .inq-field textarea:focus {
 	outline: none;
 	border-color: var(--c-text);
 }
-/* 입력 오류: 테두리(초점 중에도)와 칸 아래 한 줄 문구 */
+/* 입력 오류: 테두리(초점 중에도) */
 .inq-field [aria-invalid='true'],
 .inq-field [aria-invalid='true']:focus {
 	border-color: var(--c-error);
 }
-/* 오류가 없어도 한 줄 높이(글자 1.3rem × 줄간격 1.4)를 잡아 두어, 문구가 나타나도 아래 칸·버튼이 밀리지 않음 */
+/* 비어 있어도 한 줄 높이를 잡아 문구가 나타나도 아래가 밀리지 않음 */
 .inq-err {
 	min-height: calc(1.3rem * 1.4);
 	font-size: 1.3rem;
@@ -861,7 +857,7 @@ main[tabindex]:focus-visible {
 	position: absolute;
 	left: -999rem;
 }
-/* 안내 문구(메시지 칸 바로 아래) */
+/* 안내 문구(메시지 칸 아래) */
 .inq-note {
 	font-size: 1.3rem;
 	color: var(--c-text-4);
@@ -891,13 +887,13 @@ main[tabindex]:focus-visible {
 	cursor: default;
 	scale: 1;
 }
-/* 900px 이하: 제목만 한 단계 줄임(프로젝트 카드 제목 24→22px과 같은 비율) */
+/* 900px 이하: 제목 한 단계 줄임 */
 @media (max-width: 900px) {
 	.inq-title {
 		font-size: 2.2rem;
 	}
 }
-/* 767px 이하: 제목 + 닫기를 한 줄로(구분선·위 고정 헤더는 600px 이하부터) */
+/* 767px 이하: 제목 + 닫기를 한 줄로(구분선·고정은 600 이하) */
 @media (max-width: 767px) {
 	/* 위 구간 값 되돌림 */
 	.inq-x {
@@ -913,17 +909,17 @@ main[tabindex]:focus-visible {
 		justify-content: space-between;
 		gap: 1.2rem;
 	}
-	/* 닫기: 아이콘이 카드 여백선에 맞고 줄 높이를 키우지 않게 터치 영역 여유만큼 바깥으로 */
+	/* 닫기: 아이콘이 여백선에 맞고 줄 높이를 키우지 않게 터치 여유만큼 바깥으로 */
 	.inq-x {
 		margin: calc((44px - 2.2rem) / -2);
 		margin-left: 0;
 	}
-	/* 글자: 제목 한 단계 줄임(본문 16→15px 단계와 같음) */
+	/* 제목 한 단계 줄임 */
 	.inq-title {
 		font-size: 2.1rem;
 	}
 }
-/* 600px 이하: 팝업을 화면 가득(뒤 배경 dim은 가려짐), 한 줄 헤더는 스크롤 중에도 위에 고정 */
+/* 600px 이하: 화면 가득, 한 줄 헤더를 위에 고정 */
 @media (max-width: 600px) {
 	.inq {
 		inset: 0;
@@ -934,7 +930,7 @@ main[tabindex]:focus-visible {
 		margin: 0;
 		border-radius: 0;
 	}
-	/* 초점이 간 입력칸이 고정 헤더 밑에 가리지 않게 스크롤 위치를 헤더 높이만큼 띄움 */
+	/* 초점 간 입력칸이 고정 헤더에 가리지 않게 */
 	.inq {
 		scroll-padding-top: 8rem;
 	}
@@ -942,7 +938,7 @@ main[tabindex]:focus-visible {
 		padding: 3rem var(--inq-px);
 		padding-top: 0;
 	}
-	/* 고정 헤더: 카드 좌우 여백만큼 넓혀 끝까지 배경·구분선 */
+	/* 카드 좌우 여백만큼 넓혀 끝까지 배경·구분선 */
 	.inq-head {
 		position: sticky;
 		top: 0;
@@ -956,11 +952,11 @@ main[tabindex]:focus-visible {
 		font-size: 1.9rem;
 		font-weight: 500;
 	}
-	/* 닫기: 헤더 높이는 터치 영역(44px)대로, 오른쪽 맞춤만 유지 */
+	/* 헤더 높이는 터치 영역(44px)대로 */
 	.inq-x {
 		margin-block: 0;
 	}
-	/* 카드가 화면 높이를 채우는 세로 flex. 좌우 여백은 사이트 .wrap과 같게, 아래 여백(--inq-pb)에 아이폰 홈 바 영역 더함 */
+	/* 화면 높이를 채우는 세로 flex, 아래 여백에 홈 바 영역 */
 	.inq-card {
 		--inq-px: 2.4rem;
 		--inq-pb: calc(3rem + env(safe-area-inset-bottom));
@@ -970,20 +966,20 @@ main[tabindex]:focus-visible {
 		flex-direction: column;
 		padding-bottom: var(--inq-pb);
 	}
-	/* 폼이 남은 높이를 채우고, 버튼 영역은 margin-top: auto로 맨 아래에 */
+	/* 폼이 남은 높이를 채움 */
 	.inq-form {
 		flex: 1;
 		min-height: 0;
 		display: flex;
 		flex-direction: column;
 	}
-	/* 내용이 짧으면 맨 아래, 스크롤되면 안내 문구 아래(최소 간격 = 칸 사이 1.6rem + 0.8rem) */
+	/* 내용이 짧으면 맨 아래, 스크롤되면 안내 문구 아래(최소 2.4rem) */
 	.inq-actions {
 		margin-top: auto;
 		padding-top: 0.8rem;
 	}
 }
-/* 479px 이하: 안쪽 여백 줄임, 글자 한 단계 줄임(사이트 본문 15→14px·카드 제목 21→18px 단계와 같음) */
+/* 479px 이하: 여백·글자 한 단계 줄임 */
 @media (max-width: 479px) {
 	.inq-card {
 		--inq-px: 2rem;
@@ -1012,13 +1008,13 @@ main[tabindex]:focus-visible {
 		font-size: 1.5rem;
 	}
 }
-/* 420px 이하: 버튼 글자 한 단계 더(사이트 버튼 15→14px 단계와 같음) */
+/* 420px 이하: 버튼 글자 한 단계 더 */
 @media (max-width: 420px) {
 	.inq-submit {
 		font-size: 1.4rem;
 	}
 }
-/* 루트 글자 9·8.5·8px 구간: 입력 글자·placeholder를 14·13px 그대로(루트 10px 기준 rem에 10/루트 곱함) */
+/* 루트 9·8.5·8px 구간: 입력 글자를 14·13px 그대로(10/루트 곱함) */
 @media (max-width: 390px) {
 	.inq-field {
 		--inq-fs: calc(1.4rem * 10 / 9);
@@ -1078,7 +1074,7 @@ main[tabindex]:focus-visible {
 }
 
 /* 페이지 히어로(홈 외 페이지 상단 공통, PageHero.jsx) */
-/* 구간별 값은 변수로. 위 여백(--ph-top)은 각 페이지 섹션이 쓰고, 아래 여백은 페이지마다 따로 */
+/* 구간별 값은 변수로. 위 여백(--ph-top)은 각 섹션이, 아래 여백은 페이지마다 */
 .page {
 	--ph-top: 6.4rem;
 	--ph-title: 5.2rem;
@@ -1127,7 +1123,7 @@ main[tabindex]:focus-visible {
 	color: var(--c-text-3);
 	word-break: keep-all;
 }
-/* 옆 내용(프로필 정보 카드)이 있을 때: 간격은 묶음 위에, 배치는 페이지 CSS */
+/* 옆 카드(프로필)가 있을 때: 배치는 페이지 CSS */
 .ph-main {
 	margin-top: 1.8rem;
 }
@@ -1218,8 +1214,8 @@ a.flink:hover > span {
 	transform: translateX(0.4rem);
 }
 
-/* 404 페이지: 헤더·푸터 없이 화면 전체 높이를 채우고, 안내는 가운데·카피라이트는 맨 아래 */
-/* flex로 남은 높이를 채움. dvh 미지원 브라우저는 vh 사용 */
+/* 404: 헤더·푸터 없이 화면 높이를 채우고 안내는 가운데, 카피라이트는 아래 */
+/* dvh 미지원은 vh */
 .page-notfound {
 	display: flex;
 	flex-direction: column;
@@ -1242,7 +1238,7 @@ a.flink:hover > span {
 .page-notfound .nf .wrap {
 	width: 100%;
 }
-/* 장식 숫자(aria-hidden). 26vh는 창 높이가 낮을 때 숫자를 줄이려는 값 */
+/* 장식 숫자. 26vh는 창이 낮을 때 줄이려는 값 */
 .page-notfound .nf-code {
 	margin: 0;
 	font-size: 16rem;
@@ -1264,7 +1260,7 @@ a.flink:hover > span {
 	line-height: 1.75;
 	color: var(--c-text-3);
 }
-/* 홈 기본 버튼(.btn.pri)과 같은 색·모서리·글자 */
+/* 홈 .btn.pri와 같은 모양 */
 .page-notfound .btn {
 	display: flex;
 	align-items: center;
@@ -1380,12 +1376,12 @@ a.flink:hover > span {
 	gap: 0.8rem 2.4rem;
 	padding-top: 1.6rem;
 	padding-bottom: 1.6rem;
-	/* 맨 아래에서 오른쪽 맨 위로 버튼(.top-btn)에 글자가 가리지 않도록 비워 둠 */
+	/* 오른쪽 Top 버튼에 글자가 가리지 않게 */
 	padding-right: 12rem;
 	color: var(--c-line-3);
 	font-size: 1.3rem;
 }
-/* 방문 통계 안내(site.statsCode가 있을 때만): 저작권과 업데이트 사이 가운데 */
+/* 방문 통계 안내: 저작권과 업데이트 사이 가운데 */
 .site-footer .stats-note {
 	flex: 1;
 	text-align: center;
@@ -1396,11 +1392,11 @@ a.flink:hover > span {
 @media (max-width: 767px) {
 	.site-footer .bar {
 		min-height: 6rem;
-		/* 위아래 여백은 기본값 유지(통계 안내가 붙으면 두 줄이 됨) */
+		/* 위아래 여백 유지(통계 안내가 붙으면 두 줄) */
 		padding-left: 2rem;
 		padding-right: 8rem;
 	}
-	/* 한 줄에 다 들어가지 않아 통계 안내는 아래 줄 가운데로 */
+	/* 통계 안내는 아래 줄 가운데로 */
 	.site-footer .stats-note {
 		order: 1;
 		flex-basis: 100%;
@@ -1413,8 +1409,8 @@ a.flink:hover > span {
 	}
 }
 
-/* 맨 위로 버튼(TopButton, 모든 페이지): 화면 절반쯤 내려가면 .is-show로 나타남(top.js) */
-/* 숨김은 opacity + visibility라 초점이 가지 않고, 모바일 메뉴(z-index 89)보다 아래, 팝업(<dialog>, 최상위 층)보다 아래 */
+/* 맨 위로 버튼: 화면 절반쯤 내려가면 .is-show(top.js) */
+/* 숨김은 opacity + visibility라 초점 제외. 메뉴(89)보다 아래 */
 .top-btn {
 	position: fixed;
 	right: 4rem;
@@ -1430,7 +1426,7 @@ a.flink:hover > span {
 	border-radius: 50%;
 	background: var(--c-white);
 	color: var(--c-text);
-	/* 검은 연락처·푸터 위에서도 흰 원이 또렷하도록 그림자만 둠 */
+	/* 검은 영역 위에서도 흰 원이 보이게 그림자 */
 	box-shadow: 0 0.6rem 1.6rem -0.8rem rgba(17, 20, 24, 0.25);
 	cursor: pointer;
 	opacity: 0;
@@ -1480,8 +1476,8 @@ a.flink:hover > span {
 	}
 }
 
-/* 토스트(Toast.jsx, App에 하나): 화면 아래 가운데에 잠깐 떠오르는 안내 */
-/* 맨 위로 버튼(80)·모바일 메뉴(89)·헤더(90)·본문 바로가기(100)보다 위. 팝업(<dialog>, 최상위 층)은 성공하면 먼저 닫힌 뒤 토스트가 뜸 */
+/* 토스트(Toast.jsx): 화면 아래 가운데 안내 */
+/* Top 버튼·메뉴·헤더·바로가기보다 위(팝업은 성공 시 먼저 닫힘) */
 .toast {
 	position: fixed;
 	left: 0;
@@ -1493,7 +1489,7 @@ a.flink:hover > span {
 	padding: 0 3rem;
 	pointer-events: none;
 }
-/* 대기 상태: 2.4rem 아래에서 투명. 전환은 is-show·is-hide에서만(대기로 돌아갈 때는 이미 투명이라 바로 제자리) */
+/* 대기: 2.4rem 아래·투명. 전환은 is-show·is-hide에서만 */
 .toast-msg {
 	max-width: 48rem;
 	padding: 1.4rem 2.4rem;
@@ -1509,7 +1505,7 @@ a.flink:hover > span {
 	opacity: 0;
 	translate: 0 2.4rem;
 }
-/* 등장: 아래에서 위로(홈 등장 모션과 같은 곡선) */
+/* 등장: 아래에서 위로(등장 모션과 같은 곡선) */
 .toast.is-show .toast-msg {
 	opacity: 1;
 	translate: 0 0;
@@ -1522,26 +1518,22 @@ a.flink:hover > span {
 	translate: 0 0;
 	transition: opacity 0.2s;
 }
-/* 동작 줄이기: 이동 없이 투명도만(전환 시간은 위 공통 0.01ms 규칙) */
+/* 동작 줄이기: 이동 없이(시간은 공통 0.01ms 규칙) */
 @media (prefers-reduced-motion: reduce) {
 	.toast-msg {
 		translate: none;
 	}
 }
-/* 767px 이하: 오른쪽 아래 맨 위로 버튼(아래 1.6rem + 높이 5.2rem) 위로 띄움 */
+/* 767px 이하: 오른쪽 아래 Top 버튼 위로 */
 @media (max-width: 767px) {
 	.toast {
 		bottom: calc(8rem + env(safe-area-inset-bottom));
 	}
 }
-/* 600px 이하: 좌우 여백(.wrap과 같음)만 두고 거의 꽉 차게 */
+/* 600px 이하: 좌우 여백만 .wrap과 같게 */
 @media (max-width: 600px) {
 	.toast {
 		padding: 0 2.4rem;
-	}
-	.toast-msg {
-		flex: 1;
-		max-width: none;
 	}
 }
 /* 479px 이하: 여백·글자 한 단계 줄임 */

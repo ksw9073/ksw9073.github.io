@@ -8,11 +8,10 @@ import { initProjectFilter } from '../scripts/filter';
 import '../styles/projects.css';
 import '../styles/projects.responsive.css';
 
-// 회사별 프로젝트 개수(탭에 표시)
 const count = (id) => getProjects({ company: id }).length;
 const projects = getProjects();
 
-// 회사 탭. 처음에는 '전체'가 선택된 상태로 그리고, 탭 전환은 scripts/filter.js가 맡습니다.
+// 처음엔 '전체' 선택 상태로 그리고, 탭 전환은 scripts/filter.js
 function FilterTabs() {
 	return (
 		<div role="group" aria-label="회사별 필터" className="tabs">
@@ -32,10 +31,9 @@ function FilterTabs() {
 }
 
 export default function Projects() {
-	// jQuery는 이 영역 안에서만 동작합니다.
+	// jQuery는 이 영역 안에서만 동작
 	const listRef = useRef(null);
 
-	// 화면이 그려진 뒤 탭 필터를 연결하고, 페이지를 떠날 때 이벤트를 해제합니다.
 	useEffect(() => initProjectFilter(listRef.current), []);
 
 	return (
@@ -50,7 +48,7 @@ export default function Projects() {
 
 					<FilterTabs />
 
-					{/* 7줄을 모두 그려 두고, filter.js가 data-company를 보고 숨기거나 보여 줍니다. */}
+					{/* 모두 그려 두고 filter.js가 data-company로 보이기·숨기기 */}
 					<div className="list">
 						{projects.map((p) => (
 							<ProjectCard key={p.slug} project={p} variant="list" />

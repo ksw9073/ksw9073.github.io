@@ -1,8 +1,7 @@
-// 페이지별 탭 제목·설명. 페이지(Seo 컴포넌트)와 빌드 스크립트(scripts/seo-pages.mjs)가 함께 읽어서
-// 화면에서 바뀌는 제목과 빌드된 HTML 소스의 제목이 항상 같게 유지됩니다.
+// 페이지별 제목·설명. Seo 컴포넌트와 빌드 스크립트가 함께 읽어 항상 같은 값
 import { getProjects } from './projects.js';
 
-// 사이트 대표 주소(canonical·og:url 기준). 끝에 /를 붙이지 않습니다.
+// 대표 주소(canonical·og:url, 끝에 / 없음)
 export const siteUrl = 'https://ksw9073.github.io/web';
 
 export const pageSeo = {
@@ -25,7 +24,7 @@ export const pageSeo = {
 	},
 };
 
-// 프로젝트 상세는 프로젝트 데이터(이름·요약)로 제목과 설명을 만듭니다.
+// 상세는 프로젝트 이름·요약으로
 export function detailSeo(p) {
 	return { title: `${p.name} | 김성우`, description: p.summary };
 }

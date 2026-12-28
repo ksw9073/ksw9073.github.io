@@ -10,7 +10,6 @@ import { pageSeo } from '../data/seo';
 import '../styles/profile.css';
 import '../styles/profile.responsive.css';
 
-// 일하는 방식 6가지
 const ways = [
 	{
 		no: '01',
@@ -44,7 +43,6 @@ const ways = [
 	},
 ];
 
-// 학력 · 교육
 const educations = [
 	{
 		kind: '교육',
@@ -71,13 +69,11 @@ const educations = [
 	},
 ];
 
-// 학력 · 교육 아래 안내 박스
 const siteNote = {
 	title: '이 사이트에 대해',
 	text: '컴포넌트 재사용과 매끄러운 페이지 전환을 위해 React로 구성했고, 시안과 구조는 직접 정한 뒤 구현은 Claude(AI)와 함께 진행했습니다.',
 };
 
-// 상단 소개: 제목, 소개 문단, 기본 정보 카드
 function ProfileIntro() {
 	return (
 		<section className="p-intro">
@@ -94,7 +90,6 @@ function ProfileIntro() {
 	);
 }
 
-// 기본 정보 카드(직무, 경력, 이메일)와 버튼 2개(경력기술서 PDF·GitHub, 둘 다 새 창으로 열고 title로 알림)
 function InfoCard() {
 	return (
 		<div className="card">
@@ -126,7 +121,6 @@ function InfoCard() {
 	);
 }
 
-// 회사 안의 프로젝트 한 줄(이름·기간 + 한 일)
 function CareerProject({ project }) {
 	return (
 		<div className="pj">
@@ -143,17 +137,15 @@ function CareerProject({ project }) {
 	);
 }
 
-// 재직 기간에서 연도만: '2025.03 ~ 2026.06' → '2025 ~ 2026'
+// '2025.03 ~ 2026.06' → '2025 ~ 2026'
 const toYears = (period) =>
 	period
 		.split('~')
 		.map((part) => part.trim().slice(0, 4))
 		.join(' ~ ');
 
-// 경력 항목 한 개(회사 단위). 같은 마크업을 구간별 CSS로 배치
-// 회사명 아래 부서·직급 줄 안에 기간(.per2)을 함께 둠
-// 타임라인(768 이상): 연도 + 점, '기간 · 부서·직급' 순서
-// 목록(767 이하): 회사 위 1px 선, '부서·직급 · 기간' 순서, 프로젝트 왼쪽 세로선 + 반원 마커
+// 같은 마크업을 구간별 CSS로 배치. 기간(.per2)은 부서·직급 줄 안에
+// 768 이상: 타임라인(연도 + 점, '기간 · 부서·직급'), 767 이하: 목록('부서·직급 · 기간', 왼쪽 세로선 + 반원)
 function CareerItem({ career }) {
 	return (
 		<div className="co">
@@ -179,7 +171,6 @@ function CareerItem({ career }) {
 	);
 }
 
-// 경력 영역
 function CareerSection() {
 	return (
 		<section className="sec">
@@ -195,7 +186,6 @@ function CareerSection() {
 	);
 }
 
-// 일하는 방식 카드 한 개
 function WayCard({ way }) {
 	return (
 		<div className="way-card">
@@ -206,7 +196,6 @@ function WayCard({ way }) {
 	);
 }
 
-// 일하는 방식 영역
 function WaysSection() {
 	return (
 		<section className="sec sec-gray">
@@ -222,7 +211,6 @@ function WaysSection() {
 	);
 }
 
-// 학력·교육 한 줄
 function EducationItem({ edu }) {
 	return (
 		<div className="er">
@@ -240,7 +228,6 @@ function EducationItem({ edu }) {
 	);
 }
 
-// 학력 · 교육 영역
 function EducationSection() {
 	return (
 		<section className="sec sec-last">

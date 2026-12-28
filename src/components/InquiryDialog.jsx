@@ -6,33 +6,29 @@ import { showToast } from '../utils/toast';
 import { lockScroll, unlockScroll } from '../utils/scroll-lock';
 import { checkCompany, checkContact, hyphenatePhone, isEmail } from '../utils/inquiry-check';
 
-// 채용 문의 팝업(<dialog>). App에 하나만 두고, 헤더·사이드 메뉴·연락처의 "채용 문의" 버튼(InquiryButton)이 openInquiry()로 엽니다.
-// 스타일은 global.css의 "채용 문의 팝업"에서 관리합니다.
-// 보낸 내용은 Web3Forms가 메일로 전달합니다. site.formKey가 비어 있으면 App에서 이 컴포넌트를 그리지 않습니다.
+// 채용 문의 팝업(<dialog>, App에 하나). openInquiry()로 열고 Web3Forms로 메일 전송
 const ENDPOINT = 'https://api.web3forms.com/submit';
-const TIMEOUT = 10000; // 응답이 이 시간(ms)을 넘기면 실패로 봅니다.
+const TIMEOUT = 10000; // 응답 제한 시간(ms)
 const EMPTY = { company: '', contact: '' };
-const DONE_MESSAGE = '문의가 전달되었습니다. 확인 후 남겨 주신 연락처로 답장드리겠습니다.';
+const DONE_MESSAGE = '문의가 접수되었습니다.';
 
 export default function InquiryDialog() {
 	const dialogRef = useRef(null);
-	// 팝업을 연 버튼(닫으면 이 버튼으로 초점을 돌려놓음)
+	// 연 버튼(닫으면 여기로 초점 복귀)
 	const triggerRef = useRef(null);
 	const companyRef = useRef(null);
 	const contactRef = useRef(null);
-	// 바깥(배경)에서 누르기 시작했는지. 입력란에서 끌다가 바깥에서 뗀 경우는 닫지 않습니다.
+	// 배경에서 누르기 시작했을 때만 닫음(입력란에서 끌다 밖에서 뗀 경우 제외)
 	const downOnBackdrop = useRef(false);
-	// idle: 입력 중, sending: 전송 중, error: 실패(전달 완료는 팝업을 닫고 토스트로 알림)
+	// idle·sending·error(성공은 팝업을 닫고 토스트)
 	const [status, setStatus] = useState('idle');
-	// 회사명·연락처 입력값과 칸별 오류 문구(빈 문자열이면 오류 없음)
 	const [values, setValues] = useState(EMPTY);
 	const [errors, setErrors] = useState(EMPTY);
-	// 열 때마다 바꿔 폼을 새로 그립니다(메시지 칸까지 비우기).
+	// 열 때마다 바꿔 폼을 새로 그림(메시지 칸까지 비움)
 	const [formKey, setFormKey] = useState(0);
 	const id = useId();
 	const { pathname } = useLocation();
 
-	// 어느 버튼에서든 openInquiry(버튼)를 부르면 이 팝업이 열립니다.
 	useEffect(() => {
 		const onOpen = (e) => {
 			triggerRef.current = e.detail;
@@ -42,18 +38,17 @@ export default function InquiryDialog() {
 		return () => window.removeEventListener(INQUIRY_OPEN, onOpen);
 	}, []);
 
-	// 열린 채로 주소가 바뀌면(브라우저 뒤로 가기) 닫습니다.
+	// 열린 채 주소가 바뀌면(뒤로 가기) 닫음
 	useEffect(() => {
 		if (dialogRef.current.open) dialogRef.current.close();
 	}, [pathname]);
 
-	// 열기: 뒤 페이지 스크롤을 잠그고 모달로 엽니다. 모바일 메뉴가 이미 잠가 두었으면 잠금은 겹쳐 세기만 합니다.
+	// 메뉴가 이미 잠갔어도 scroll-lock이 개수로 관리
 	function openDialog() {
 		if (dialogRef.current.open) return;
-		// modal-open이 붙어 있는 동안 header.js는 스크롤 상태를 바꾸지 않고, 모바일 메뉴는 Esc·Tab을 팝업에 맡깁니다.
+		// modal-open: header.js 정지, 메뉴는 Esc·Tab을 팝업에 맡김
 		document.documentElement.classList.add('modal-open');
 		lockScroll();
-		// 다시 열면 입력값·오류·전송 상태를 처음으로 되돌립니다.
 		setValues(EMPTY);
 		setErrors(EMPTY);
 		setStatus('idle');
@@ -61,14 +56,14 @@ export default function InquiryDialog() {
 		dialogRef.current.showModal();
 	}
 
-	// 닫힘(X·닫기 버튼·Esc·배경 클릭 모두 여기로): 잠금을 풀고(메뉴가 열려 있으면 메뉴 잠금은 유지) 여는 버튼으로 초점을 돌려놓습니다.
+	// 닫힘(X·Esc·배경 모두): 잠금 해제 후 초점 복귀
 	function onClose() {
 		unlockScroll();
 		document.documentElement.classList.remove('modal-open');
-		// 연 버튼이 보이면(메뉴 안 버튼은 메뉴가 열려 있는 동안) 그 버튼으로, 숨겨졌으면 햄버거 버튼, 그것도 없으면 본문으로.
+		// 연 버튼 → 햄버거 → 본문 중 보이는 곳으로
 		const trigger = triggerRef.current;
 		const menuBtn = document.querySelector('.menu-btn');
-		// checkVisibility는 iOS 사파리 17.4부터라, 없으면 크기·visibility로 대신 판단
+		// checkVisibility는 iOS 사파리 17.4부터라 없으면 크기·visibility로 판단
 		const visible = (el) => {
 			if (!el?.isConnected) return false;
 			if (el.checkVisibility) return el.checkVisibility({ visibilityProperty: true });
@@ -82,8 +77,7 @@ export default function InquiryDialog() {
 		dialogRef.current.close();
 	}
 
-	// 입력: 값을 반영하고, 그 칸에 오류가 있었다면 고치는 중이므로 바로 지웁니다.
-	// 연락처는 숫자를 입력하는 중(글자 추가)일 때 자릿수에 맞춰 하이픈을 넣습니다. 지울 때는 그대로 둡니다.
+	// 입력하면 그 칸 오류를 지움. 연락처는 글자를 넣을 때만 하이픈 정리(지울 때는 그대로)
 	function onChange(e) {
 		const { name } = e.target;
 		let { value } = e.target;
@@ -92,7 +86,7 @@ export default function InquiryDialog() {
 		if (errors[name]) setErrors((er) => ({ ...er, [name]: '' }));
 	}
 
-	// 전달 완료: 입력값·오류를 비우고 팝업을 닫은 뒤(초점은 연 버튼으로) 화면 아래 토스트로 알립니다.
+	// 성공: 비우고 닫은 뒤 토스트
 	function finish() {
 		setValues(EMPTY);
 		setErrors(EMPTY);
@@ -104,7 +98,7 @@ export default function InquiryDialog() {
 	async function onSubmit(e) {
 		e.preventDefault();
 		const data = new FormData(e.currentTarget);
-		// 검사는 문의하기를 누를 때만 합니다. 두 칸을 모두 검사하고, 틀린 칸이 있으면 보내지 않고 첫 번째 틀린 칸으로 초점을 옮깁니다.
+		// 검사는 문의하기 때만. 틀린 칸이 있으면 첫 칸으로 초점
 		const companyError = checkCompany(values.company);
 		const contactResult = checkContact(values.contact);
 		setErrors({ company: companyError, contact: contactResult.error });
@@ -115,7 +109,7 @@ export default function InquiryDialog() {
 		const company = values.company.trim();
 		const contact = contactResult.value;
 		setValues((v) => ({ ...v, contact }));
-		// 스팸 방지용 숨은 체크박스가 체크되어 있으면 보내지 않습니다(사람은 볼 수 없는 칸).
+		// 숨은 스팸 방지 칸이 체크되면 보내지 않고 성공처럼 처리
 		if (data.get('botcheck')) {
 			finish();
 			return;
@@ -131,11 +125,11 @@ export default function InquiryDialog() {
 					access_key: site.formKey,
 					subject: `[포트폴리오] 채용 문의 - ${company}`,
 					from_name: '포트폴리오 문의 폼',
-					// 메일 본문에는 아래 이름 그대로 항목이 나옵니다. 메시지가 비어도 항목은 보이게 둡니다.
+					// 메일 본문 항목 이름. 메시지가 비어도 항목은 남김
 					회사명: company,
 					연락처: contact,
 					메시지: data.get('message').trim() || '(없음)',
-					// 연락처가 이메일이면 메일에서 바로 답장할 수 있게 회신 주소로 지정합니다.
+					// 이메일이면 메일에서 바로 답장하도록 회신 주소 지정
 					...(isEmail(contact) && { replyto: contact }),
 				}),
 				signal: controller.signal,
@@ -160,12 +154,12 @@ export default function InquiryDialog() {
 				downOnBackdrop.current = e.target === e.currentTarget;
 			}}
 			onClick={(e) => {
-				// 카드(.inq-card)가 dialog를 꽉 채우므로, dialog 자신이 눌렸다면 바깥 배경입니다.
+				// 카드가 dialog를 꽉 채우므로 dialog 자체가 눌렸으면 배경
 				if (downOnBackdrop.current && e.target === e.currentTarget) close();
 			}}
 		>
 			<div className="inq-card">
-				{/* 머리(제목 + 닫기). PC는 닫기를 카드 오른쪽 위에, 767px 이하는 한 줄 고정 헤더로(CSS만 다름) */}
+				{/* PC는 X가 카드 오른쪽 위, 767 이하는 한 줄 헤더(CSS만 다름) */}
 				<div className="inq-head">
 					<h2 className="inq-title" id={`${id}-title`}>
 						채용 문의
@@ -177,7 +171,6 @@ export default function InquiryDialog() {
 					</button>
 				</div>
 				<p className="inq-desc">회사명과 연락처를 남겨주시면 확인 후 바로 연락드리겠습니다.</p>
-				{/* 실패 안내: 화면 읽기가 바로 읽도록 role="alert"(aria-live 포함) */}
 				<div className="inq-msg" aria-live="assertive">
 					{status === 'error' && (
 						<p role="alert">
@@ -186,9 +179,9 @@ export default function InquiryDialog() {
 						</p>
 					)}
 				</div>
-				{/* noValidate: 브라우저 기본 말풍선 대신 칸 아래 문구로 안내(required는 화면 읽기용으로 둠) */}
+				{/* noValidate: 브라우저 말풍선 대신 칸 아래 문구로 안내 */}
 				<form key={formKey} className="inq-form" onSubmit={onSubmit} noValidate>
-					{/* 칸 아래 오류 문구(.inq-err)는 오류가 없어도 비운 채로 두어 자리를 지킵니다(나타나도 아래 칸·버튼이 밀리지 않음). */}
+					{/* 오류 문구(.inq-err)는 비어 있어도 그려 자리를 지킴 */}
 					<div className="inq-field">
 						<label htmlFor={`${id}-company`}>
 							회사명
@@ -257,11 +250,10 @@ export default function InquiryDialog() {
 							입력하신 내용은 문의 회신 목적으로만 사용되며 별도로 저장되지 않습니다.
 						</p>
 					</div>
-					{/* 스팸 방지: 화면 밖으로 뺀 체크박스(키보드·화면 읽기에서도 제외) */}
+					{/* 스팸 방지 칸(화면 밖, 키보드·화면 읽기 제외) */}
 					<div className="inq-hp" aria-hidden="true">
 						<input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
 					</div>
-					{/* 버튼 영역. 600px 이하에서 내용이 짧으면 화면 맨 아래, 길면 안내 문구 아래 */}
 					<div className="inq-actions">
 						<button type="submit" className="inq-submit" disabled={status === 'sending'}>
 							{status === 'sending' ? '전송 중…' : '문의하기'}

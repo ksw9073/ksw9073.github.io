@@ -3,18 +3,16 @@ import { asset } from '../utils/asset';
 import { ProjectChips } from './Chip';
 import TechTags from './TechTags';
 
-// 프로젝트 카드. 썸네일·칩·회사·기간·이름·소개문은 두 모양이 같은 데이터를 씁니다.
-// variant="home": 홈 대표 카드(브라우저 틀 썸네일 + 기술 + 자세히 보기, 3열 그리드)
-// variant="list": 목록 한 줄(줄 전체가 링크). 900px 이하에서는 CSS로 2열·1열 카드가 됩니다.
+// 프로젝트 카드. home: 홈 대표 카드, list: 목록 한 줄(900px 이하는 CSS로 카드형)
 export default function ProjectCard({ project: p, variant = 'list' }) {
 	const to = `/projects/${p.slug}`;
-	// 하나의 문자열로 넣어야 글자 사이 간격이 원래와 같습니다(글자 조각이 나뉘면 커닝이 달라짐).
+	// 한 문자열로 넣어야 글자 간격(커닝)이 원래와 같음
 	const meta = `${p.companyName} · ${p.period}`;
 
 	if (variant === 'home') {
 		return (
 			<article className="pcard rv">
-				{/* 이미지 링크는 아래 "자세히 보기"와 같은 주소라 화면 읽기·키보드에서는 빼고, 마우스 클릭으로만 이동합니다. */}
+				{/* 아래 "자세히 보기"와 같은 링크라 키보드·화면 읽기에서는 제외 */}
 				<Link className="fimg" to={to} aria-hidden="true" tabIndex={-1}>
 					<div className="frame">
 						<div className="bar">
@@ -41,7 +39,7 @@ export default function ProjectCard({ project: p, variant = 'list' }) {
 
 	return (
 		<Link className="row" to={to} data-company={p.company}>
-			{/* 같은 링크 안에 프로젝트 이름(h2)이 있어 썸네일은 장식으로 둡니다(이름 중복 읽기 방지). */}
+			{/* 링크 안에 이름(h2)이 있어 썸네일은 장식 */}
 			<img className="thumb" src={asset(p.thumb)} alt="" loading="lazy" decoding="async" />
 			<ProjectChips project={p} />
 			<div className="info">

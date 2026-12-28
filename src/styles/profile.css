@@ -317,7 +317,7 @@
 	line-height: 1.7;
 	color: var(--c-text-2);
 }
-/* 과정명 · 기간 · 상태 한 줄: 열 간격(2.4rem)만큼 당겨 과정명 바로 뒤에 붙임, 두 점 좌우 간격 0.8rem */
+/* 과정명 · 기간 · 상태 한 줄: 열 간격(2.4rem)만큼 당겨 과정명 뒤에 붙임 */
 .page-profile .er .per {
 	grid-area: p;
 	align-self: baseline;

@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { initTopButton } from '../scripts/top';
 
-// 오른쪽 아래 고정 "맨 위로" 버튼(모든 페이지, Layout에서 그림). 보이기·숨기기와 클릭 동작은 scripts/top.js가 맡습니다.
-// 숨김 상태는 visibility: hidden이라 Tab 초점이 가지 않습니다. 스타일은 global.css의 "맨 위로 버튼"에서 관리합니다.
+// 맨 위로 버튼. 보이기·클릭은 scripts/top.js, 숨김은 visibility: hidden이라 초점 제외
 export default function TopButton() {
 	const ref = useRef(null);
 

@@ -3,7 +3,7 @@ import Layout from '../components/Layout';
 import { pageSeo } from '../data/seo';
 import { site } from '../data/site';
 
-// 없는 주소일 때 보여 주는 페이지. 헤더와 푸터 없이 안내 영역을 화면 가운데에, 카피라이트는 맨 아래에 둡니다.
+// 헤더·푸터 없이 안내는 화면 가운데, 카피라이트는 맨 아래
 export default function NotFound() {
 	return (
 		<Layout page="page-notfound" header={false} footer={false} title={pageSeo.notFound.title}>

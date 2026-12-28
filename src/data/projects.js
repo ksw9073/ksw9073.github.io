@@ -1,10 +1,9 @@
-import { careers } from './career.js'; // 빌드 스크립트(Node)에서도 읽을 수 있게 확장자를 붙입니다
+import { careers } from './career.js'; // 빌드 스크립트(Node)도 읽게 확장자 표기
 
-// 프로젝트 데이터. 홈 대표 카드·프로젝트 목록·상세·프로필 경력이 모두 이 파일을 읽습니다.
-// 기간·기여도·형태·기술은 여기만 고치면 모든 화면에 함께 반영됩니다.
-// share: 퍼블리싱 기여도(%). 카드는 "기여도 N%", 상세 정보 칸은 "퍼블리싱 N%"로 씁니다.
-// form: 카드·목록 칩 문구, formDetail: 상세 정보 칸에만 쓰는 긴 문구(없으면 form)
-// featured: 홈 대표 프로젝트 순서와 카드 아래 기술 표시
+// 프로젝트 데이터. 홈·목록·상세·프로필이 모두 읽으므로 여기만 고치면 함께 반영
+// share: 기여도(%, 카드 "기여도 N%", 상세 "퍼블리싱 N%")
+// form: 칩 문구, formDetail: 상세 정보 칸 긴 문구(없으면 form)
+// featured: 홈 대표 순서(카드 아래 기술 표시)
 const list = [
 	{
 		slug: 'finber',
@@ -753,15 +752,13 @@ const list = [
 	},
 ];
 
-// 회사 id → 회사명
 const companyNames = Object.fromEntries(careers.map((c) => [c.id, c.company]));
 
-// order 순으로 정렬하고 회사명을 붙여 둡니다.
 export const projects = list
 	.map((p) => ({ ...p, companyName: companyNames[p.company] }))
 	.sort((a, b) => a.order - b.order);
 
-// 회사·대표 여부로 거른 목록. featured면 홈 대표 순서로 정렬합니다.
+// featured면 홈 대표 순서로 정렬
 export function getProjects({ company, featured } = {}) {
 	let result = projects;
 	if (company && company !== 'all') result = result.filter((p) => p.company === company);
@@ -773,18 +770,18 @@ export function getProjectBySlug(slug) {
 	return projects.find((p) => p.slug === slug);
 }
 
-// 상세 하단 이전/다음 프로젝트(order 기준)
+// 이전/다음 프로젝트(order 기준)
 export function getAdjacent(slug) {
 	const i = projects.findIndex((p) => p.slug === slug);
 	return { prev: projects[i - 1], next: projects[i + 1] };
 }
 
-// 목록 필터 탭: 전체 + 입사 순 회사
+// 목록 탭: 전체 + 입사 순 회사
 export function getCompanies() {
 	return [{ id: 'all', name: '전체' }, ...[...careers].reverse().map((c) => ({ id: c.id, name: c.company }))];
 }
 
-// 경력 한 회사의 프로젝트 목록. 상세가 있는 항목은 이름·기간을 프로젝트 데이터에서 가져옵니다.
+// 상세가 있는 항목은 이름·기간을 프로젝트 데이터에서
 export function getCareerProjects(career) {
 	return career.projects.map((item) => {
 		if (!item.slug) return item;

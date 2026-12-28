@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { TOAST_SHOW } from '../utils/toast';
 
-// 화면 아래 가운데에 잠깐 떠오르는 안내(예: 채용 문의 전달 완료). App에 하나만 두고 showToast(문구)로 띄웁니다.
-// 스타일은 global.css의 "토스트"에서 관리합니다.
+// 하단 토스트(App에 하나). showToast(문구)로 띄움
 const SHOW_MS = 4000; // 떠 있는 시간
 const FADE_MS = 200; // 사라지는 시간(CSS .toast.is-hide와 같게)
 
@@ -20,7 +19,7 @@ export default function Toast() {
 		const later = (fn, ms) => timers.current.push(window.setTimeout(fn, ms));
 		const onShow = (e) => {
 			clear();
-			// 떠 있는 동안 다시 오면 문구를 바꾸고 시간을 처음부터. 같은 문구도 다시 읽히도록 잠깐 비웠다가 넣음
+			// 떠 있으면 교체하고 시간 재시작. 같은 문구도 다시 읽히게 잠깐 비움
 			setMessage('');
 			later(() => {
 				setMessage(e.detail);
@@ -44,7 +43,7 @@ export default function Toast() {
 
 	const cls = phase === 'off' ? '' : ` is-${phase}`;
 	return (
-		// 알림 영역은 늘 그려 두어야 문구가 들어올 때 화면 읽기가 읽어 줍니다.
+		// 알림 영역은 늘 그려 둬야 새 문구를 화면 읽기가 읽음
 		<div className={`toast${cls}`} role="status" aria-live="polite">
 			<p className="toast-msg">{message}</p>
 		</div>

@@ -12,7 +12,7 @@ import NotFound from './pages/NotFound';
 
 export default function App() {
 	return (
-		// 주소에 #이 붙지 않도록 BrowserRouter를 쓰고, 배포 경로(/web/)는 vite의 base에서 가져옵니다.
+		// 해시(#) 없는 주소, 배포 경로는 vite base
 		<BrowserRouter basename={import.meta.env.BASE_URL}>
 			<ScrollToTop />
 			<Stats />
@@ -23,9 +23,8 @@ export default function App() {
 				<Route path="/profile" element={<Profile />} />
 				<Route path="*" element={<NotFound />} />
 			</Routes>
-			{/* 채용 문의 팝업은 모든 페이지에서 하나만 씁니다(formKey가 있을 때만). */}
+			{/* 팝업·토스트는 앱에 하나씩. 토스트는 팝업이 닫혀도 남도록 밖에 둠 */}
 			{site.formKey && <InquiryDialog />}
-			{/* 토스트(전달 완료 안내 등)도 하나만. 팝업이 닫혀도 남도록 팝업 밖에 둠 */}
 			<Toast />
 		</BrowserRouter>
 	);

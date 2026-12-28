@@ -11,7 +11,6 @@ import { initTagFold } from '../scripts/fold';
 import '../styles/detail.css';
 import '../styles/detail.responsive.css';
 
-// 상단: 회사명, 현재 위치, 제목, 소개, 대표 이미지, 사이트 안내
 function DetailHero({ p }) {
 	return (
 		<section className="hero">
@@ -45,7 +44,7 @@ function DetailHero({ p }) {
 	);
 }
 
-// 사이드 정보의 Skills / Tools 태그. 처음엔 한 줄만 보이고, 펼치고 접는 동작은 scripts/fold.js가 맡습니다.
+// 처음엔 한 줄만 보이고, 펼치기·접기는 scripts/fold.js
 function TagFold({ item }) {
 	const id = `fold-${item.label.toLowerCase()}`;
 	return (
@@ -53,7 +52,7 @@ function TagFold({ item }) {
 			<dt>
 				{item.label}{' '}
 				<button type="button" className="fold-btn" aria-expanded="false" aria-controls={id}>
-					{/* 화면 읽기 프로그램에는 "Skills 더보기"처럼 무엇을 펼치는지 함께 읽어 줍니다. */}
+					{/* 화면 읽기에 "Skills 더보기"처럼 대상을 함께 읽힘 */}
 					<span className="sr-only">{item.label} </span>
 					<span className="fold-txt">더보기</span>
 					<svg
@@ -76,9 +75,8 @@ function TagFold({ item }) {
 	);
 }
 
-// 사이드 정보 한 항목(회사, 기간 등)
 function SideItem({ item }) {
-	// '퍼블 3'처럼 강조할 부분만 색을 바꿉니다.
+	// '퍼블 3'처럼 강조할 부분만 색 변경
 	const parts = item.highlight ? item.value.split(item.highlight) : [item.value];
 	return (
 		<div>
@@ -92,7 +90,6 @@ function SideItem({ item }) {
 	);
 }
 
-// 사이드 기본 정보와 Skills·Tools 태그 묶음. 값은 모두 프로젝트 데이터에서 만듭니다.
 const facts = (p) => [
 	{ label: '회사', value: p.companyName },
 	{ label: '기간', value: p.period },
@@ -106,7 +103,6 @@ const tagGroups = (p) => [
 	{ label: 'Tools', tags: p.tools, tools: true },
 ];
 
-// 담당 범위 묶음 한 개(제목 + 목록)
 function ScopeGroup({ group }) {
 	return (
 		<div className="scope-g">
@@ -120,7 +116,6 @@ function ScopeGroup({ group }) {
 	);
 }
 
-// 핵심 구현 한 건(번호, 범위·기술, 제목, 상황, 구현)
 function CaseItem({ c }) {
 	return (
 		<article className="case">
@@ -144,7 +139,6 @@ function CaseItem({ c }) {
 	);
 }
 
-// 이전 / 다음 프로젝트 카드와 목록 링크
 function PrevNext({ prev, next }) {
 	return (
 		<nav aria-label="프로젝트 이동" className="pn">
@@ -232,12 +226,11 @@ function PrevNext({ prev, next }) {
 
 export default function ProjectDetail() {
 	const { slug } = useParams();
-	// jQuery는 사이드 영역(aside) 안에서만 동작합니다.
+	// jQuery는 사이드(aside) 안에서만 동작
 	const sideRef = useRef(null);
 
-	// 사이드가 그려진 뒤 태그 접기를 연결하고, 다른 프로젝트로 가거나 페이지를 떠날 때 이벤트를 해제합니다.
 	useEffect(() => {
-		if (!sideRef.current) return; // 없는 프로젝트(404)면 연결하지 않습니다
+		if (!sideRef.current) return; // 없는 프로젝트(404)
 		return initTagFold(sideRef.current);
 	}, [slug]);
 
@@ -252,8 +245,8 @@ export default function ProjectDetail() {
 
 			<section className="body">
 				<div className="wrap layout">
-					{/* key: 이전/다음으로 이동하면 사이드를 새로 그려서, 펼쳐 둔 태그가 다음 프로젝트에 남지 않게 합니다.
-					    기본 정보(dl.facts)와 Skills·Tools(dl.tile)를 나눠 두어 1200px 이하에서 표 + 타일 배치로 바꿉니다. */}
+					{/* key: 이전/다음 이동 때 사이드를 새로 그려 펼친 태그가 남지 않게.
+					    facts(표)와 tile(Skills·Tools)을 나눠 1200px 이하에서 표 + 타일 배치 */}
 					<aside className="side" aria-label="프로젝트 정보" key={p.slug} ref={sideRef}>
 						<dl className="facts">
 							{facts(p).map((item) => (
@@ -279,7 +272,7 @@ export default function ProjectDetail() {
 
 					<div>
 						<h2 className="h-main">담당 범위</h2>
-						{/* 열 수는 클래스(scope-cols-1, -3)로 정해서 화면 폭별 CSS 규칙이 덮어쓸 수 있게 합니다. */}
+						{/* 열 수를 클래스로 둬 구간별 CSS가 덮어쓸 수 있게 */}
 						<div className={`scope scope-cols-${p.scopeCols}`}>
 							{p.scopes.map((g, i) => (
 								<ScopeGroup key={i} group={g} />

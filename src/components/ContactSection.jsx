@@ -2,7 +2,7 @@ import CheckIcon from './CheckIcon';
 import InquiryButton from './InquiryButton';
 import { site } from '../data/site';
 
-// 페이지 맨 아래 검은 연락처 영역(홈 전용). 스타일은 home.css·home.responsive.css의 "연락처"에서 관리합니다.
+// 홈 하단 연락처 영역(스타일: home.css "연락처")
 export default function ContactSection() {
 	return (
 		<section className="contact">
@@ -18,7 +18,6 @@ export default function ContactSection() {
 					채용 제안이나 작업에 대한 질문은 <br className="br-m" />
 					메일로 편하게 보내 주세요.
 				</p>
-				{/* 버튼 줄: 채용 문의(공용 팝업을 엶, formKey가 있을 때만) + GitHub(새 창으로 열고, title로 알립니다) */}
 				<div className="btn-row contact-btns">
 					<InquiryButton className="contact-btn pri" />
 					<a
