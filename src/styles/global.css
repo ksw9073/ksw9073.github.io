@@ -1475,6 +1475,19 @@ a.flink:hover > span {
 		bottom: 1.6rem;
 	}
 }
+@media (max-width: 600px) {
+	.top-btn {
+		width: 4.8rem;
+	}
+}
+@media (max-width: 479px) {
+	.top-btn {
+		width: 4.2rem;
+	}
+	.top-btn svg {
+		width: 2rem;
+	}
+}
 
 /* 토스트(Toast.jsx): 화면 아래 가운데 안내 */
 /* Top 버튼·메뉴·헤더·바로가기보다 위(팝업은 성공 시 먼저 닫힘) */
@@ -1492,10 +1505,10 @@ a.flink:hover > span {
 /* 대기: 2.4rem 아래·투명. 전환은 is-show·is-hide에서만 */
 .toast-msg {
 	max-width: 48rem;
-	padding: 1.4rem 2.4rem;
+	padding: 1.4rem 3rem;
 	box-sizing: border-box;
 	border-radius: 1rem;
-	background: var(--c-text);
+	background: rgba(0, 0, 0, 0.88);
 	color: var(--c-white);
 	box-shadow: 0 0.8rem 2.4rem -1.2rem rgba(17, 20, 24, 0.4);
 	font-size: 1.5rem;
@@ -1510,8 +1523,8 @@ a.flink:hover > span {
 	opacity: 1;
 	translate: 0 0;
 	transition:
-		opacity 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
-		translate 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+		opacity 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+		translate 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 /* 퇴장: 위치는 그대로, 흐려지기만 */
 .toast.is-hide .toast-msg {
@@ -1527,22 +1540,24 @@ a.flink:hover > span {
 /* 767px 이하: 오른쪽 아래 Top 버튼 위로 */
 @media (max-width: 767px) {
 	.toast {
-		bottom: calc(8rem + env(safe-area-inset-bottom));
+		bottom: calc(6rem + env(safe-area-inset-bottom));
 	}
 }
 /* 600px 이하: 좌우 여백만 .wrap과 같게 */
 @media (max-width: 600px) {
 	.toast {
 		padding: 0 2.4rem;
+		bottom: calc(4rem + env(safe-area-inset-bottom));
 	}
 }
 /* 479px 이하: 여백·글자 한 단계 줄임 */
 @media (max-width: 479px) {
 	.toast {
 		padding: 0 2rem;
+		bottom: calc(3rem + env(safe-area-inset-bottom));
 	}
 	.toast-msg {
-		padding: 1.2rem 1.6rem;
+		padding: 1.2rem 2.4rem;
 		font-size: 1.4rem;
 	}
 }
