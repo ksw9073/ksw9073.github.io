@@ -9,7 +9,7 @@ async function copyEmail() {
 		await navigator.clipboard.writeText(site.email);
 		showToast('이메일 주소를 복사했습니다.');
 	} catch {
-		showToast('복사하지 못했습니다. 직접 입력해 주세요.', 'error');
+		showToast('복사하지 못했습니다.', 'error');
 	}
 }
 
