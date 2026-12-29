@@ -11,6 +11,4 @@ export const site = {
 	career: 'pdf/career.pdf',
 	// Web3Forms 접근 키(비우면 채용 문의 버튼·팝업 없음)
 	formKey: '20bda276-75e1-4a7b-a71d-0dd2b71bb32f',
-	// GoatCounter 코드(https://<코드>.goatcounter.com, 비우면 통계·푸터 안내 없음)
-	statsCode: 'ksw9073',
 };

@@ -1381,25 +1381,12 @@ a.flink:hover > span {
 	color: var(--c-line-3);
 	font-size: 1.3rem;
 }
-/* 방문 통계 안내: 저작권과 업데이트 사이 가운데 */
-.site-footer .stats-note {
-	flex: 1;
-	text-align: center;
-	font-size: 1.2rem;
-	color: var(--c-text-5);
-}
 /* 767px 이하 */
 @media (max-width: 767px) {
 	.site-footer .bar {
 		min-height: 6rem;
-		/* 위아래 여백 유지(통계 안내가 붙으면 두 줄) */
 		padding-left: 2rem;
 		padding-right: 8rem;
-	}
-	/* 통계 안내는 아래 줄 가운데로 */
-	.site-footer .stats-note {
-		order: 1;
-		flex-basis: 100%;
 	}
 }
 /* 479px 이하 */
