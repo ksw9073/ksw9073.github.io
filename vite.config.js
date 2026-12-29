@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// 배포 경로: GitHub Pages는 저장소 이름 '/web/', Vercel 미리보기(VERCEL 환경변수)는 '/'
+// 배포 경로: 사용자 사이트(ksw9073.github.io)라 GitHub Pages·Vercel 미리보기 모두 '/'
 export default defineConfig({
-  base: process.env.VERCEL ? '/' : '/web/',
+  base: '/',
   plugins: [react()],
 })

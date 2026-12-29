@@ -4,7 +4,7 @@ Rules for Claude Code in this repo. The code is the source of truth; keep this f
 
 ## Project
 - Job-seeking portfolio of a web publisher (웹퍼블리셔): Vite 8 + React 19 + React Router 7 + jQuery 4. JavaScript only; never add TypeScript (the owner must be able to explain every line in interviews).
-- GitHub Pages at `https://ksw9073.github.io/web/`. `base` is `/web/` (`/` on Vercel previews, where `VERCEL` is set; see `vite.config.js`).
+- GitHub Pages user site at `https://ksw9073.github.io/` (repo `ksw9073.github.io`, formerly `web`). `base` is `/` (`vite.config.js`). `main.jsx` strips a leading `/web` from old links.
 - UI copy and code comments are Korean. Answer the user in Korean.
 
 ## Working rules
@@ -15,7 +15,7 @@ Rules for Claude Code in this repo. The code is the source of truth; keep this f
 ## Deployment
 - `.github/workflows/deploy.yml` deploys only from `main` (Node 22, `npm ci && npm run build`, upload `dist`). Work happens on `dev` and feature branches off it.
 - Before saying what is live, check `git log main..HEAD` and `git ls-remote --heads origin`.
-- `scripts/spa-fallback.mjs` copies `dist/index.html` → `dist/404.html` so deep links like `/web/projects/finber` boot the SPA.
+- `scripts/spa-fallback.mjs` copies `dist/index.html` → `dist/404.html` so deep links like `/projects/finber` boot the SPA.
 
 ## Structure
 - `src/pages/` Home, Projects, ProjectDetail, Profile, NotFound. `src/components/` shared UI. `src/data/` all content. `src/scripts/` jQuery behaviors. `src/styles/` CSS. `src/utils/asset.js` public paths.

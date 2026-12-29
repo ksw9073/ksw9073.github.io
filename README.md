@@ -2,8 +2,8 @@
 
 쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발을 해 온 웹퍼블리셔 김성우의 포트폴리오 사이트입니다. 이 저장소는 그 사이트의 기획부터 구현과 검수까지를 정리한 기록입니다.
 
-- **사이트:** https://ksw9073.github.io/web/
-- **프로젝트 7개:** https://ksw9073.github.io/web/projects
+- **사이트:** https://ksw9073.github.io/
+- **프로젝트 7개:** https://ksw9073.github.io/projects
 - **이메일:** k_sw0703@naver.com
 
 <!-- 스크린샷: docs/screen-home.png (홈 1920)와 docs/screen-home-mobile.png (홈 390)를 나란히 -->
@@ -117,7 +117,7 @@ Pretendard Variable · 한글과 영문이 같은 굵기·너비로 맞는 오�
 
 | 항목 | 선택 | 이유 |
 |---|---|---|
-| 빌드 | Vite 8 | 빠른 개발 서버, `base: '/web/'`로 GitHub Pages 경로 대응 |
+| 빌드 | Vite 8 | 빠른 개발 서버, 사용자 사이트(`ksw9073.github.io`)라 `base: '/'` |
 | 화면 | React 19 + React Router 7 | 컴포넌트 재사용과 매끄러운 페이지 전환 |
 | 언어 | JavaScript만 | 직접 읽고, 기능에 문제가 생기면 스스로 고칠 수 있는 언어로 구성(TypeScript 제외) |
 | 동작 | jQuery 4 | 실무에서 써 온 방식. 역할을 React와 나눠 사용(아래) |
@@ -134,7 +134,7 @@ Pretendard Variable · 한글과 영문이 같은 굵기·너비로 맞는 오�
 - **채용 문의 팝업:** `<dialog>`(`showModal()`) 하나를 `App`에 두고, "채용 문의" 버튼(`InquiryButton`)이 공용 함수 `openInquiry()`(`src/utils/inquiry.js`)로 엽니다. 버튼 위치는 헤더(PC는 메뉴 오른쪽, 767px 이하는 햄버거 왼쪽, 420px 이하는 헤더에서 숨김), 767px 이하 사이드 메뉴 버튼 줄("전체 프로젝트 보기" 자리), 홈 연락처 버튼 줄 맨 앞입니다. 사이드 메뉴에서 열면 메뉴를 연 채 그 위에 팝업이 열리고, 닫으면 누른 버튼으로 초점이 돌아갑니다. 메뉴와 팝업이 겹쳐도 스크롤 잠금은 `src/utils/scroll-lock.js`가 개수를 세어 한 번만 걸고 풉니다. 회사명·연락처(필수)와 메시지(선택)를 Web3Forms(`https://api.web3forms.com/submit`)로 보내 메일로 받습니다(제목 `[포트폴리오] 채용 문의 - {회사명}`). 접근 키는 `site.js`의 `formKey`이고, 비우면 버튼과 팝업이 나오지 않습니다. 스팸 방지용 숨은 체크박스(`botcheck`)가 체크되면 보내지 않습니다.
 - **맨 위로 버튼:** 모든 페이지 오른쪽 아래. 화면 높이의 절반쯤 내려가면 나타나고, 누르면 맨 위로 올라간 뒤 본문(`#main`)으로 초점을 옮깁니다.
 - **방문 통계:** GoatCounter(`https://<statsCode>.goatcounter.com/count`). `site.js`의 `statsCode`가 있을 때만 스크립트를 불러오고 푸터 가운데에 안내 문구를 보입니다. 첫 로드 자동 집계는 끄고(`no_onload`) 주소가 바뀔 때마다 한 번씩 집계합니다. localhost에서는 집계되지 않습니다.
-- **주소:** `BrowserRouter`로 해시 없는 주소를 씁니다. GitHub Pages에서 상세 주소로 바로 들어와도 열리도록 빌드 때 `404.html`을 만듭니다.
+- **주소:** `BrowserRouter`로 해시 없는 주소를 씁니다. GitHub Pages에서 상세 주소로 바로 들어와도 열리도록 빌드 때 `404.html`을 만듭니다. 저장소 이름이 `web`이던 때의 예전 주소(`/web/…`)로 들어오면 `/web`을 떼고 같은 페이지를 엽니다.
 - **링크 미리보기:**
   - 빌드 때 주소별 HTML(`projects.html`, `profile.html`, `projects/<slug>.html`)을 만들어 head에 그 페이지의 제목·설명·주소를 넣습니다. 카카오톡 등 미리보기에 페이지별 제목이 보이게 하려는 목적입니다.
   - 문구는 화면과 같은 `src/data/seo.js`에서 가져옵니다.
@@ -158,7 +158,7 @@ Claude(AI)와 함께 만들었습니다. 무엇을 만들지, 어떤 규칙을 �
 | 영역 | 제가 한 일 | AI(Claude)가 한 일 |
 |---|---|---|
 | 기획·구조 | 메뉴(홈 · 프로젝트 · 프로필)와 사이트맵, 상세에 실을 프로젝트 7개 선정 | 구조안 정리와 문서화 |
-| 기술·규칙 | 기술 범위(JavaScript만, jQuery 병행), 라우팅·배포 규칙(해시 금지, `main`만 배포, `/web/`), CSS 규칙(`max-width`만, rem, 색 변수, `overflow: hidden` 금지) | 규칙을 `CLAUDE.md`로 정리 |
+| 기술·규칙 | 기술 범위(JavaScript만, jQuery 병행), 라우팅·배포 규칙(해시 금지, `main`만 배포), CSS 규칙(`max-width`만, rem, 색 변수, `overflow: hidden` 금지) | 규칙을 `CLAUDE.md`로 정리 |
 | 시안 | 방향과 기준(참고 사이트·분위기, 반응형 9구간) 결정, 보드 검수와 수정 요청, 최종 편집 | 화면 레이아웃 보드 작성, 색·글꼴·간격 값 정리 |
 | 구현 | 요구사항 전달, 결과 확인, CSS 값과 썸네일 일부 수정(커밋 기록 "직접 수정분") | React 컴포넌트·CSS 작성(Claude Code) |
 | 검수 | 구간별 화면 확인. AI가 같은 값을 구간마다 반복하는 것을 발견해 "바뀌는 값만" 규칙으로 고정 | 구간별 스크린샷 비교, 가로 넘침 검사, 빌드·lint 실행 |
@@ -204,7 +204,7 @@ AI가 지킬 규칙은 [`CLAUDE.md`](CLAUDE.md)에 적어 두었습니다.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/web/
+npm run dev      # http://localhost:5173/
 npm run build    # dist/ 생성 + 404.html
 npm run preview
 ```

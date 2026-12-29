@@ -29,7 +29,7 @@ export default function Stats() {
 
 	useEffect(() => {
 		if (!site.statsCode) return;
-		// /web/까지 포함한 실제 주소로 집계
+		// base까지 포함한 실제 주소로 집계
 		const path = window.location.pathname;
 		if (path === last.current) return;
 		last.current = path;

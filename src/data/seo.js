@@ -2,7 +2,7 @@
 import { getProjects } from './projects.js';
 
 // 대표 주소(canonical·og:url, 끝에 / 없음)
-export const siteUrl = 'https://ksw9073.github.io/web';
+export const siteUrl = 'https://ksw9073.github.io';
 
 export const pageSeo = {
 	home: {
