@@ -22,7 +22,12 @@ export default function ContactSection() {
 					<CheckIcon size="26" strokeWidth="2" />
 					함께 일할 기회를 찾고 있습니다
 				</h2>
-				<button type="button" className="bigmail" aria-label="이메일 주소 복사" onClick={copyEmail}>
+				<button
+					type="button"
+					className="bigmail"
+					aria-label={`이메일 주소 ${site.email} 복사`}
+					onClick={copyEmail}
+				>
 					{site.email}
 				</button>
 				<p className="contact-text">
