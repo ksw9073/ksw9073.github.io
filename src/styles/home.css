@@ -830,17 +830,35 @@
 	width: 2.6rem;
 	aspect-ratio: 1;
 }
-/* .page-home a 색보다 우선하도록 .contact 접두 */
+/* 이메일 복사 버튼: 링크였을 때와 같은 모양(가운데, 글자 크기만큼) */
 .page-home .contact .bigmail,
 .page-home .contact .bigmail:hover {
 	display: block;
-	margin-top: 5.6rem;
+	max-width: 100%;
+	margin: 5.6rem auto 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-family: inherit;
+	text-align: center;
+	cursor: pointer;
 	font-size: 7rem;
 	line-height: 1.1;
 	font-weight: 200;
 	letter-spacing: -0.02em;
 	color: var(--c-white);
 	overflow-wrap: anywhere;
+}
+/* hover: 밑줄만(평소엔 투명 밑줄이라 색만 전환) */
+@media (hover: hover) and (pointer: fine) {
+	.page-home .contact .bigmail {
+		text-decoration: underline 2px transparent;
+		text-underline-offset: 0.8rem;
+		transition: text-decoration-color 0.2s;
+	}
+	.page-home .contact .bigmail:hover {
+		text-decoration-color: currentColor;
+	}
 }
 .page-home .contact-text {
 	margin: 4.8rem 0 0;

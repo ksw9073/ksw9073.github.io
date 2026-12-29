@@ -1476,75 +1476,83 @@ a.flink:hover > span {
 	}
 }
 
-/* 토스트(Toast.jsx): 화면 아래 가운데 안내 */
-/* Top 버튼·메뉴·헤더·바로가기보다 위(팝업은 성공 시 먼저 닫힘) */
+/* 토스트(Toast.jsx): 화면 아래 가운데, 최대 3개 쌓임(새 것이 맨 아래) */
+/* 위로 밀려 올라가는 이동은 Toast.jsx, 등장·사라짐은 아래 CSS. 메뉴·헤더·Top 버튼보다 위 */
 .toast {
 	position: fixed;
 	left: 0;
 	right: 0;
-	bottom: 4rem;
+	bottom: calc(4rem + env(safe-area-inset-bottom));
 	z-index: 110;
 	display: flex;
-	justify-content: center;
-	padding: 0 3rem;
+	flex-direction: column;
+	align-items: center;
+	gap: 1.2rem;
 	pointer-events: none;
 }
-/* 대기: 2.4rem 아래·투명. 전환은 is-show·is-hide에서만 */
-.toast-msg {
-	max-width: 48rem;
-	padding: 1.4rem 3rem;
+.toast-item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	width: calc(100% - 4rem);
+	max-width: 32.4rem;
+	margin: 0;
+	padding: 1.4rem 2rem;
 	box-sizing: border-box;
-	border-radius: 1rem;
-	background: rgba(0, 0, 0, 0.88);
-	color: var(--c-white);
-	box-shadow: 0 0.8rem 2.4rem -1.2rem rgba(17, 20, 24, 0.4);
+	border-radius: 1.2rem;
+	background: var(--c-white);
+	color: var(--c-text);
+	/* 밝은 배경에선 1px 테두리, 검은 배경에선 흰 면으로 윤곽 */
+	box-shadow:
+		0 0.8rem 2.4rem -0.8rem rgba(17, 20, 24, 0.28),
+		0 0 0 1px rgba(17, 20, 24, 0.04);
 	font-size: 1.5rem;
-	line-height: 1.5;
+	font-weight: 600;
+	line-height: 2.2rem;
 	text-align: center;
 	word-break: keep-all;
-	opacity: 0;
-	translate: 0 2.4rem;
-}
-/* 등장: 아래에서 위로(등장 모션과 같은 곡선) */
-.toast.is-show .toast-msg {
-	opacity: 1;
-	translate: 0 0;
+	animation: toast-in 0.3s ease-out;
 	transition:
-		opacity 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
-		translate 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+		opacity 0.3s ease-out,
+		translate 0.3s ease-out;
 }
-/* 퇴장: 위치는 그대로, 흐려지기만 */
-.toast.is-hide .toast-msg {
-	translate: 0 0;
-	transition: opacity 0.2s;
+.toast-item svg {
+	flex: none;
+	width: 1.8rem;
+	height: 1.8rem;
+	color: var(--c-primary);
 }
-/* 동작 줄이기: 이동 없이(시간은 공통 0.01ms 규칙) */
+/* 사라짐: 흐려지며 살짝 아래로 */
+.toast-item.is-hide {
+	opacity: 0;
+	translate: 0 1rem;
+}
+@keyframes toast-in {
+	from {
+		opacity: 0;
+		translate: 0 2rem;
+	}
+}
+@keyframes toast-fade {
+	from {
+		opacity: 0;
+	}
+}
+/* 동작 줄이기: 이동 없이 흐려지기만(공통 0.01ms 규칙보다 우선) */
 @media (prefers-reduced-motion: reduce) {
-	.toast-msg {
+	.toast-item {
+		animation-name: toast-fade;
+		animation-duration: 0.3s !important;
+		transition-duration: 0.3s !important;
+	}
+	.toast-item.is-hide {
 		translate: none;
 	}
 }
-/* 767px 이하: 오른쪽 아래 Top 버튼 위로 */
-@media (max-width: 767px) {
+/* 280~420: 토스트가 오른쪽 아래 Top 버튼과 가로로 겹쳐서 그 위로 */
+@media (max-width: 420px) {
 	.toast {
-		bottom: calc(6rem + env(safe-area-inset-bottom));
-	}
-}
-/* 600px 이하: 좌우 여백만 .wrap과 같게 */
-@media (max-width: 600px) {
-	.toast {
-		padding: 0 2.4rem;
-		bottom: calc(4rem + env(safe-area-inset-bottom));
-	}
-}
-/* 479px 이하: 여백·글자 한 단계 줄임 */
-@media (max-width: 479px) {
-	.toast {
-		padding: 0 2rem;
-		bottom: calc(3rem + env(safe-area-inset-bottom));
-	}
-	.toast-msg {
-		padding: 1.2rem 2.4rem;
-		font-size: 1.4rem;
+		bottom: calc(7rem + env(safe-area-inset-bottom));
 	}
 }
